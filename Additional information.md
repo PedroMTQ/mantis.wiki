@@ -186,15 +186,7 @@ What are the efficiency bottlenecks?
 
 ### Workflow design
 
-Mantis parallelizes its inner workflows via Python’s multiprocessing module. It achieves this by having a global task queue that continuously releases tasks to workers. During each main task of any parallelized workflow, a certain number of workers are recruited (children python processes) which will execute and consume all the tasks within the queue. When a worker has finished its job, it will execute another task from the queue, until there are no more tasks to execute. If the queue is well balanced, minimal idle time (time spent waiting for workers to empty the task queue) can be achieved.  
-
-For example, let’s imagine the annotation workflow:
-
-![workflow_design](Images/workflow_design.png)
-
-The annotation workflow has several main tasks (in grey) which must occur in a predetermined sequence. However, some of these main tasks also have sub-tasks (in blue) which can be parallelized, since they are entirely independent of each other - for example, splitting sample X and Y can happen simultaneously. In some occasions these sub-tasks can be further divided into smaller tasks (in green), which can also be parallelized - for example, running a hmmscan on a chunk from sample X with the database Y is independent from running a hmmscan on the same chunk but with the database W, therefore these tasks can happen simultaneously.  
-This is the core reason why Mantis is efficient and scalable, even when running with immensely large search space due to large reference datasets and/or large amount of query sequences.
-
+Mantis parallelizes its inner sub-tasks via Python’s multiprocessing module. It achieves this by having a global task queue that continuously releases tasks to workers. During each main task of the annotation workflow, a certain number of workers are recruited which will execute and consume all the tasks within the queue. When a worker has finished its job, it will execute another task from the queue, until there are no more tasks to execute. If the queue is well balanced, minimal idle time (time spent waiting for workers to empty the task queue) can be achieved.
 
 ### Splitting sample into chunks
 
