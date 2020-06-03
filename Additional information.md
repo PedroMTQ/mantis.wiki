@@ -1,5 +1,3 @@
-
-
 # Additional information
 
 ## Reference data
@@ -14,7 +12,7 @@ The default hmm data sources are:
 
 It also uses a list of [essential genes](https://raw.githubusercontent.com/MadsAlbertsen/multi-metagenome/master/R.data.generation/essential.hmm) to identify HMM profile matches that correpond to previously identified essential genes.
 To identify the taxonomic lineage it uses NCBI's taxonmic lineage found [here](https://ftp.ncbi.nlm.nih.gov/pub/taxonomy/new_taxdump).
-Respective citations can be found in [References and Acknowledgements](#10-references-and-acknowledgements)
+Respective citations can be found in [References and Acknowledgements](https://github.com/PedroMTQ/mantis/wiki/Home#References-and-acknowledgements)
 
 
 ## What is the e-value threshold?
@@ -87,10 +85,10 @@ To see how this works, check `MANTIS_Processor.py`.
 
 As previously explained, Mantis can get non-overlapping hits from the same HMM source. However, since Mantis uses a lot of different HMM sources, there might not be a consensus between them.
 That is why it is crucial to find a way to find some sort of consensus between the different HMM sources.  
-The initial step is to identify the best hits for the current query using the same algorithm employed for  finding non-overlapping hits. This guarantees that the consensus has the best possible hits amongst all HMM sources.  
-In the next step all the best hits are cycled through and extended by intersecting their metadata with the remaining hits' metadata. During this cycle, each best hit's metadata is checked against all the remaining hits' metadata, should there be a consensus between the two metadatas, the best hit's metadata is extended with the current hit's metadata.  
+The initial step is to identify the best hits for the current query using the same algorithm employed for finding non-overlapping hits. This guarantees that the consensus has the best possible hits amongst all HMM sources.  
+In the next step all the remaining hits are cycled through and the consensus is extended (given that the hit is similar to the consensus).   
 
-To calculate this consensus a two-fold approach was used:
+To find the consensus a two-fold approach was used:  
 - Consensus between identifiers
 - Consensus between free-text description
 
@@ -139,7 +137,7 @@ The tokens tagged as being determiners, pronouns, particles, or conjunctions are
 
 In this step, tokens are scored based on the “Term frequency- Inverse Document Frequency” technique. This allows the analysis on which tokens are more relevant to a certain annotation, which in turn allows for the identification of other annotations with the same similarly important tokens.
 
-TF-IDF measures the importance of a token to a document in a corpus. In a simplistic manner:
+TF-IDF measures the importance of a token to a document in a corpus. To summarize:
 - TF - Tokens that appear more often in a document should be more important. This is a local (document wide) metric.
 - IDF - tokens that appear in too many documents should be less important. This is a global (corpus wide) metric.
 
@@ -164,8 +162,11 @@ Identifiers within the free-text description are also taken into account, via th
 
 ### Consensus construction
 
-In this manner we have the groups of hits (from different sources) that match between them. We now also check which identifiers match between the different his and then create groups of HMM hits that match whether via identifiers or free-text. When we have the different groups of consensuses, we then evaluate the quality of each group of consensuses.
-We then order the groups by their score and, starting from the highest score group, create a final consensus by adding non-overlapping consensus groups into one.
+In this manner we are able to construct groups of hits (from different sources) that match between either via identifiers or free-text descriptions. We then evaluate the quality of each group of consensuses and select the best one, taking into account:  
+- Percentage of the sequence covered by the hits in the consensus
+- Significance of the hits (e-value) in the consensus
+- Significance of the reference datasets
+- Number of different reference datasets in the consensus
 
 
 To see how this works, check `MANTIS_Consensus.py` and `MANTIS_NLP.py`.  
@@ -222,6 +223,6 @@ Multiprocessing sounds amazing on paper, and, for specific cases, it can indeed 
 Since these are minor issues, for optimal efficiency, multiprocessing is still widely used within Mantis.
 
 
-### Using multiple physical nodes?
+#### Using multiple physical nodes?
 
 Mantis can't run on multiple physical nodes since multiprocessing requires data to be shared between processes. This can't be achieved with the current implementation, but could potentially be introduced with an OpenMPI implementation.

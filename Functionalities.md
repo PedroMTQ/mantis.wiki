@@ -61,9 +61,9 @@ Optional arguments:  --output_folder / -o
 - **target** Mantis will run on the `target` fasta path.  
 - **output_folder** If no output folder is provided, data will be saved to the `current_path/target_date_time`.  
 - **organism_details** this variable is used for determining which hmms to use during taxonomic specific annotation. It accepts an NCBI ID or an organism name; if a string contains a blank space please include the string within quotes (e.g. "genus species"). Any taxon level can be provided. If none are provided, only the general HMMs are used.   
-- **evalue_threshold** see [what is the default e-value?](#72-what-is-the-e-value-threshold)  
-- **acceptable_range**  see [how are hits generated?](#73-how-are-hits-generated)  
-- **overlap_vlaue** If you would like to allow partial overlap between hits, please use `--overlap_value <overlap_value>` or `-ov <overlap_value>`. Default is 0.1, maximum is 0.3.  
+- **evalue_threshold** see [what is the default e-value?](https://github.com/PedroMTQ/mantis/wiki/Additional-information#what-is-the-e-value-threshold)  
+- **acceptable_range**  see [wow are hits generated?](https://github.com/PedroMTQ/mantis/wiki/Additional-information#how-are-hits-generated)  
+- **overlap_value** If you would like to allow partial overlap between hits, please use `--overlap_value <overlap_value>` or `-ov <overlap_value>`. Default is 0.1, maximum is 0.3.  
 - **target_hmm** If you would like to annotate your sample with only one hmm, please use `--target_hmm <absolute path to hmm>` or `-thmm <absolute path to hmm>`. This is mostly used for testing purposes.  
 - **delete_files** use this option to delete extra output files  
 - **mantis_config** use this option to use a custom MANTIS.config file  
@@ -99,9 +99,9 @@ Optional arguments:  --output_folder / -o
 
 - **target** Mantis will parse `target` and annotate the respective fasta file paths.  			 
 - **output_folder** If no output folder is provided, data will be saved to the `current_path/target_date_time/query_name`.  
-- **evalue_threshold** see [what is the default e-value?](#72-what-is-the-e-value-threshold)  
-- **acceptable_range**  see [how are hits generated?](#73-how-are-hits-generated)  
-- **overlap_vlaue** If you would like to allow partial overlap between hits, please use `--overlap_value <overlap_value>` or `-ov <overlap_value>`. Default is 0.1, maximum is 0.3.  
+- **evalue_threshold** see [what is the default e-value?](https://github.com/PedroMTQ/mantis/wiki/Additional-information#what-is-the-e-value-threshold)  
+- **acceptable_range**  see [wow are hits generated?](https://github.com/PedroMTQ/mantis/wiki/Additional-information#how-are-hits-generated)  
+- **overlap_value** If you would like to allow partial overlap between hits, please use `--overlap_value <overlap_value>` or `-ov <overlap_value>`. Default is 0.1, maximum is 0.3.  
 - **target_hmm** If you would like to annotate your sample with only one hmm, please use `--target_hmm <absolute path to hmm>` or `-thmm <absolute path to hmm>`. This is mostly used for testing purposes.  
 - **delete_files** use this option to delete extra output files  
 - **mantis_config** use this option to use a custom MANTIS.config file  

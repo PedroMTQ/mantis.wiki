@@ -2,12 +2,18 @@
 
 ![mantis_icon](Images/mantis_icon_small.png)
 
-**MANTIS** stands for h**M**mer A**N**no**T**ations parallel**IS**ed.  
-The **main goal** of this tool is be **easy to setup** (minimal requirements and automatic download and compilation of several HMMs sources) and **easy to customize** (possibility to include additional HMMs).  
-After running HMMER, hits are analyzed and processed; hit processing  ensures linking of hits with the available HMM's metadata; ensuring the results are easily integrated and interpreted by the end user (human or machine).  
-This tool takes as input an aminoacids sequences fasta; if you are starting out with a genome, you can use gene prediction tools (e.g. prodigal) to "convert" it into a protein fasta.  
+This tool can be used for protein function annotation, it is a standalone tool that uses HMMER to match sequences against multiple reference datasets. It accepts as input an aminoacids sequence fasta.  
+The main goals of this tool are to:
+- consider multiple protein domains
+- annotate with taxonomy resolution
+- use different reference datasets and provide a consensus annotation
+- be easy to setup and/or customize
+- scale well with multiple samples and/or metagenomes
 
-**Mantis is compatible with both genomes as well as metagenomes.**
+
+If you have only loose reads, you need to assemble them first; when you have assembled reads/genomes you need to predict the protein coding regions (gene prediction - e.g. prodigal) to convert your data into a protein fasta that Mantis can then use.
+
+**Mantis is compatible with genomes and metagenomes.**
 
 - [Requirements](#requirements)
 - [Quick configuration](#quick-configuration)
@@ -38,8 +44,6 @@ This tool takes as input an aminoacids sequences fasta; if you are starting out 
 
 Custom hmms can be added in **MANTIS.config** by adding their absolute path, alternatively you may add them to the **custom_hmms** folder.
 Mantis will read the folders within the custom hmms folder and use the .hmm stored in each of those folders.  
-
-
 
 ### Functions
 
@@ -81,34 +85,46 @@ There are 3 output files:
 
 The first two files can have the same query sequence in several lines (query sequence/hmm source) while the `consensus_annotation.tsv` will only have one line per query sequence (consensus/query).
 
+# Copyright
+
+This project is available under the [MIT license](https://github.com/PedroMTQ/mantis/wiki/Copyright).
+
 # Further details
 
-1. [Requirements](#Requirements.md)
-2. [Installation](#2-installation)
-3. [Configuration](#3-configuration)  
-   *  [Conda environment](#31-conda-environment)
-   *  [Setting your own paths](#32-setting-your-own-paths)
-   *  [Custom HMMs](#33-custom-hmms)
-   *  [Setting HMMs weight](#34-setting-hmms-weight)
-4. [Functionalities](#4-functionalities)  
-   4.1 [Setup databases](#41-setup-databases)  
-   4.2 [Check installation](#42-check-installation)  
-   4.3 [Merge HMM folder](#43-merge-hmm-folder)  
-   4.4 [Annotating one sample](#44-annotate-one-sample)  
-   4.5 [Annotating multiple samples](#45-annotate-multiple-samples)  
-   4.5 [Annotating Metagenomes](#46-annotating-metagenomes)  
-5. [Examples](#5-examples)  
-   5.1 [Example annotate one sample](#51-example-annotate-one-sample)  
-   5.2 [Example annotate multiple samples](#52-example-annotate-multiple-samples)  
-6. [Output](#6-output)  
-   6.1 [Mantis output](#61-mantis-output)  
-   6.2 [Other outputs](#62-other-outputs)  
-7. [Additional information](https://github.com/PedroMTQ/mantis/wiki/Additional-information)  
-   7.1 [Reference data](#71-reference-data)  
-   7.2 [What is the default e-value?](#72-what-is-the-e-value-threshold)  
-   7.3 [How are hits generated?](#73-how-are-hits-generated)  
-   7.4 [How are hit consensus generated?](#74-how-are-hit-consensus-generated)  
-   7.5 [A note on efficiency](#75-notes-on-efficiency)  
-8. [Project structure and architecture](#8-project-structure-and-architecture)  
-9. [Copyright](#9-copyright)  
-10. [References and acknowledgements](#10-references-and-acknowledgements)  
+1. [Configuration](https://github.com/PedroMTQ/mantis/wiki/Configuration)
+    1.1 [Requirements](https://github.com/PedroMTQ/mantis/wiki/Configuration#requirements)
+    1.2 [Installation](https://github.com/PedroMTQ/mantis/wiki/Configuration#installation)
+    1.2 [Conda environment](https://github.com/PedroMTQ/mantis/wiki/Configuration#conda-environment)
+    1.3 [Setting your own paths](https://github.com/PedroMTQ/mantis/wiki/Configuration#setting-your-own-paths)
+    1.4 [Custom HMMs](https://github.com/PedroMTQ/mantis/wiki/Configuration#custom-hmms)
+    1.5 [Setting HMMs weight](https://github.com/PedroMTQ/mantis/wiki/Configuration#setting-hmms-weight)
+2. [Functionalities](https://github.com/PedroMTQ/mantis/wiki/#Functionalities)  
+   3.1 [Setup databases](https://github.com/PedroMTQ/mantis/wiki/#Functionalities#setup-databases)  
+   3.2 [Check installation](https://github.com/PedroMTQ/mantis/wiki/#Functionalities#check-installation)  
+   3.3 [Merge HMM folder](https://github.com/PedroMTQ/mantis/wiki/#Functionalities#merge-hmm-folder)  
+   3.4 [Annotating one sample](https://github.com/PedroMTQ/mantis/wiki/#Functionalities#annotate-one-sample)  
+   3.5 [Annotating multiple samples](https://github.com/PedroMTQ/mantis/wiki/#Functionalities#annotate-multiple-samples)  
+   3.6 [Annotating Metagenomes](https://github.com/PedroMTQ/mantis/wiki/#Functionalities#annotating-metagenomes)   
+3. [Output](https://github.com/PedroMTQ/mantis/wiki/Output)  
+4. [Additional information](https://github.com/PedroMTQ/mantis/wiki/Additional-information)  
+   4.1 [Reference data](https://github.com/PedroMTQ/mantis/wiki/Additional-information#reference-data)  
+   4.2 [What is the default e-value?](https://github.com/PedroMTQ/mantis/wiki/Additional-information#what-is-the-e-value-threshold)  
+   4.3 [How are hits generated?](https://github.com/PedroMTQ/mantis/wiki/Additional-information#how-are-hits-generated)  
+   4.4 [How are hit consensus generated?](https://github.com/PedroMTQ/mantis/wiki/Additional-information#how-are-hit-consensus-generated)  
+   4.5 [A note on efficiency](https://github.com/PedroMTQ/mantis/wiki/Additional-information#notes-on-efficiency)  
+5. [Project structure and architecture](https://github.com/PedroMTQ/mantis/wiki/Project-structure-and-architecture)  
+6. [Copyright](https://github.com/PedroMTQ/mantis/wiki/Copyright)  
+
+
+# References and acknowledgements
+
+>1. S. R. Eddy. HMMER: biosequence analysis using profile hidden Markov models. HMMER v.3.2.1 www.hmmer.org
+>2. eggNOG 5.0: a hierarchical, functionally and phylogenetically annotated orthology resource based on 5090 organisms and 2502 viruses. Jaime Huerta-Cepas, Damian Szklarczyk, Davide Heller, Ana Hernández-Plaza, Sofia K Forslund, Helen Cook, Daniel R Mende, Ivica Letunic, Thomas Rattei, Lars J Jensen, Christian von Mering, Peer Bork Nucleic Acids Res. 2019 Jan 8; 47(Database issue): D309–D314. https://doi.org/10.1093/nar/gky1085
+>3. The Pfam protein families database in 2019: S. El-Gebali, J. Mistry, A. Bateman, S.R. Eddy, A. Luciani, S.C. Potter, M. Qureshi, L.J. Richardson, G.A. Salazar, A. Smart, E.L.L. Sonnhammer, L. Hirsh, L. Paladin, D. Piovesan, S.C.E. Tosatto, R.D. Finn Nucleic Acids Research (2019)  https://doi.org/10.1093/nar/gky995
+>4. Haft DH, Loftus BJ, Richardson DL, et al. TIGRFAMs: a protein family resource for the functional identification of proteins. Nucleic Acids Res. 2001;29(1):41–43. https://doi.org/10.1093/nar/29.1.41
+>5. Aramaki T., Blanc-Mathieu R., Endo H., Ohkubo K., Kanehisa M., Goto S., Ogata H. KofamKOALA: KEGG ortholog assignment based on profile HMM and adaptive score threshold. Bioinformatics. 2019 Nov 19. pii: btz859. https://doi.org/10.1093/bioinformatics/btz859.
+>6. Han Zhang, Tanner Yohe, Le Huang, Sarah Entwistle, Peizhi Wu, Zhenglu Yang, Peter K Busk, Ying Xu, Yanbin Yin, dbCAN2: a meta server for automated carbohydrate-active enzyme annotation, Nucleic Acids Research, Volume 46, Issue W1, 2 July 2018, Pages W95–W101, https://doi.org/10.1093/nar/gky418
+>7. Yanbin Yin, Xizeng Mao, Jincai Yang, Xin Chen, Fenglou Mao, Ying Xu, dbCAN: a web resource for automated carbohydrate-active enzyme annotation, Nucleic Acids Research, Volume 40, Issue W1, 1 July 2012, Pages W445–W451, https://doi.org/10.1093/nar/gks479
+>8. Gibson MK, Forsberg KJ, Dantas G. Improved annotation of antibiotic resistance functions reveals microbial resistomes cluster by ecology. The ISME Journal. 2014, https://doi.org/ISMEJ.2014.106
+>9. Albertsen, M., Hugenholtz, P., Skarshewski, A. et al. Genome sequences of rare, uncultured bacteria obtained by differential coverage binning of multiple metagenomes. Nat Biotechnol 31, 533–538 (2013). https://doi.org/10.1038/nbt.2579
+>10. W. Arndt, "Modifying HMMER3 to Run Efficiently on the Cori Supercomputer Using OpenMP Tasking," 2018 IEEE International Parallel and Distributed Processing Symposium Workshops (IPDPSW), Vancouver, BC, 2018, pp. 239-246. https://doi.org/10.1109/IPDPSW.2018.00048

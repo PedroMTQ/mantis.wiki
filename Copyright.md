@@ -1,6 +1,5 @@
 This project is available under the MIT license.
 
-
 MIT License
 
 Copyright (c) 2020 Pedro Miguel Teixeira Queirós
