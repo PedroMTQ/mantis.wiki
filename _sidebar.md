@@ -1,6 +1,6 @@
 # Contents
-1. [Configuration][configuration]  
-  1.1 [Requirements] [requirements]
+* [Configuration][configuration]  
+  * [Requirements] [requirements]
   1.2 [Installation]  
   1.2 [Conda environment]  
   1.3 [Setting your own paths]  
