@@ -1,4 +1,5 @@
 # Contents
+* [Home][home]
 * [Configuration][configuration]
   * [Requirements][requirements]
   * [Installation][installation]
@@ -23,7 +24,7 @@
   * [Project structure][project_structure]
 * [Copyright][copyright]
 
-
+[home]: https://github.com/PedroMTQ/mantis/wiki/
 [configuration]: https://github.com/PedroMTQ/mantis/wiki/Configuration  
 [requirements]: https://github.com/PedroMTQ/mantis/wiki/Configuration#requirements  
 [installation]: https://github.com/PedroMTQ/mantis/wiki/Configuration#installation  
