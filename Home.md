@@ -103,7 +103,7 @@ The first two files can have the same query sequence in several lines (query seq
 6. [Output](#6-output)  
    6.1 [Mantis output](#61-mantis-output)  
    6.2 [Other outputs](#62-other-outputs)  
-7. [Additional information](#7-additional-information)  
+7. [Additional information](https://github.com/PedroMTQ/mantis/wiki/Additional-information)  
    7.1 [Reference data](#71-reference-data)  
    7.2 [What is the default e-value?](#72-what-is-the-e-value-threshold)  
    7.3 [How are hits generated?](#73-how-are-hits-generated)  
