@@ -10,15 +10,20 @@ The default hmm data sources are:
 - Resfams
 - EGGNOG
 
-It also uses a list of [essential genes](https://raw.githubusercontent.com/MadsAlbertsen/multi-metagenome/master/R.data.generation/essential.hmm) to identify HMM profile matches that correpond to previously identified essential genes.
+It also uses a list of [essential genes](https://raw.githubusercontent.com/MadsAlbertsen/multi-metagenome/master/R.data.generation/essential.hmm) to identify HMM profile matches that correspond to previously identified essential genes.
 To identify the taxonomic lineage it uses NCBI's taxonmic lineage found [here](https://ftp.ncbi.nlm.nih.gov/pub/taxonomy/new_taxdump).
 Respective citations can be found in [References and Acknowledgements](https://github.com/PedroMTQ/mantis/wiki/Home#References-and-acknowledgements)
 
 
 ## What is the e-value threshold?
 
-The default threshold is dynamically set according to the query sequence length. If the length of the query is below 150 aminoacids, the e-value is 1e-10, if above 150 and below 250, 1e-15, and if above 250, 1e-25.
-This can however be set to a default value by adding `-et evalue`.
+We have found that setting the e-value to 1e-3 produces the best results. While this values gives a bigger list of hits, the most significant hits are still selected.
+This can however be set to another value by adding `-et evalue`.
+You can set the evalue to 'dynamic' so that the e-value threshold changes according to the query sequence length, such that:
+- if query sequence length <= 150:      e-value threshold = 1e<sup>-10</sup>
+- if query sequence length >= 250:    e-value threshold = 1e<sup>-25</sup>
+- else:                   e-value threshold = 1e<sup>-query sequence length/10</sup>
+
 Since fasta files are split into chunks, the e-value needs to be adjusted. This is why, for the same hmm hit, you will see different e-values from HMMER's domtblout to Mantis.
 
 ## How are hits generated?

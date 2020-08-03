@@ -94,7 +94,7 @@ Most metadata is formatted differently, therefore, for custom hmms this tool req
 To see an example please go to `hmm/custom_hmms/` where you will find two files `custom.hmm` and `custom.tsv`.  
 In the `custom.tsv` you can see how the metadata should be formatted.
 In the first column there should be the HMM name, in the columns that come after any kind of metadata can be added. To specify the type of metadata simply add the type to the headers of the `.tsv` file. Columns without any headers will be assumed to be a free-text description. Some identifiers will still be searched for in this free text (EC, KO, TCDB, DUF, GO, and COG).
-For the custom metadata to be regognized please place the custom metadata in the same folder as the custom hmm file and use the same name but with a `.tsv` extension, for example: `path/to/custom_hmm/custom.hmm` and `path/to/custom_hmm/custom.tsv`.  
+For the custom metadata to be recognized please place the custom metadata in the same folder as the custom hmm file and use the same name but with a `.tsv` extension, for example: `path/to/custom_hmm/custom.hmm` and `path/to/custom_hmm/custom.tsv`.  
 The metadata tsv files should have the following format:
 
 | HMM_profile  | Metadata_type_1 | Metadata_type_2 | Metadata_type_3 |
