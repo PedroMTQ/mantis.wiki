@@ -22,8 +22,8 @@ If you have only loose reads, you need to assemble them first; when you have ass
 - [Further details](#further-details)
 
 
-### Paper data
-[Click here!](./Resources/mantis_data.7z)
+### Paper
+Paper data is available [here](./Resources/mantis_data.7z). Paper will be published at a later date.
 
 
 # Workflow overview
