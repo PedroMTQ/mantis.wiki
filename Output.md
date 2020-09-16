@@ -30,7 +30,6 @@ The `consensus_annotation.tsv` will look something like this:
 | Query_1  | HMM_file_1;HMM_file_2  | HMM_hit_1;HMM_hit_2  | 3 | 3 | I|  pfam:link_1  | enzyme_EC:link_2  | description:free_text  |
 | Query_2  | HMM_file_3;  | HMM_hit_3  | 4 | 5 | I | ko:link_1  | description:free_text  |  |
 
-
 The consensus coverage is the amount of hit sources that reached a consensus out of all the hit sources for the current query sequence (if there are 4 hits in the consensus and we had a total of 5 hits, then the consensus coverage is 4/5). If the consensus coverage is quite low, consider also taking a look at the results in the interpreted_annotation.tsv.    
 Note how each line now corresponds to a query sequence and how this query sequence can match against different HMM sources, thus having different HMM profile matches.  
 The consensus is not a mere agglomerate of all the matches found across the different HMM sources, it is actually a group of hits that form a consensus. Please see [how are hit consensus generated?](https://github.com/PedroMTQ/mantis/wiki/Additional-information#how-are-hit-consensus-generated) for more information.

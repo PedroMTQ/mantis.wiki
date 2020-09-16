@@ -5,7 +5,6 @@ Mantis uses several default data sources, to stop using these data sources add `
 The default hmm data sources are:   
 - Pfam
 - KOfam
-- dbCAN
 - TIGRfam
 - Resfams
 - EGGNOG

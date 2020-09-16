@@ -1,6 +1,7 @@
 # MANTIS
+![overview_small](./Images/mantis_icon_small.png)
 
-![mantis_icon](Images/mantis_icon_small.png)
+
 
 This tool can be used for protein function annotation, it is a standalone tool that uses HMMER to match sequences against multiple reference datasets. It accepts as input an aminoacids sequence fasta.  
 The main goals of this tool are to:
@@ -21,6 +22,14 @@ If you have only loose reads, you need to assemble them first; when you have ass
 - [Further details](#further-details)
 
 
+### Paper data
+[Click here!][https://github.com/PedroMTQ/mantis/blob/master/mantis.wiki/Resources/mantis_data.7z]
+
+
+# Workflow overview
+
+![overview_small](./Images/overview_small.png)
+
 
 
 # Straight to the point
@@ -34,9 +43,11 @@ If you have only loose reads, you need to assemble them first; when you have ass
 - **psutil**, tested with 5.6.7
 - [HMMER](#10-references-and-acknowledgements), tested with v3.2.1
 
+**Mantis can only run on Linux-based systems**  
+
 
 ### Quick configuration
-1. `git clone ssh://git@git-r3lab-server.uni.lu:8022/pedro.queiros/mantis.git`  
+1. `git clone git@github.com:PedroMTQ/mantis.git`  
 2. Go to cloned mantis folder and run `conda env create -f mantis_env.yml`
 3. Run `conda activate mantis_env`
 4. Go up one folder and run `python mantis setup_databases`
@@ -116,6 +127,7 @@ The first two files can have the same query sequence in several lines (query seq
   * [A note on efficiency](https://github.com/PedroMTQ/mantis/wiki/Additional-information#notes-on-efficiency)  
 * [Project structure and architecture](https://github.com/PedroMTQ/mantis/wiki/Project-structure-and-architecture)  
 * [Copyright](https://github.com/PedroMTQ/mantis/wiki/Copyright)  
+
 
 # Copyright
 
