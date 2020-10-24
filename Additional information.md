@@ -6,7 +6,6 @@ The default hmm data sources are:
 - Pfam
 - KOfam
 - TIGRfam
-- Resfams
 - EGGNOG
 
 It also uses a list of [essential genes](https://raw.githubusercontent.com/MadsAlbertsen/multi-metagenome/master/R.data.generation/essential.hmm) to identify HMM profile matches that correspond to previously identified essential genes.

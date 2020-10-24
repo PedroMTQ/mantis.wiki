@@ -66,9 +66,7 @@ NOGT_hmm_folder=/path/to/mantis/hmm/eggnogdb.embl.de/NOGT/
 NOGG_hmm_folder=/path/to/mantis/hmm/eggnogdb.embl.de/NOGG/  
 pfam_hmm_folder=/path/to/mantis/hmm/pfam/  
 kofam_hmm_folder=/path/to/mantis/hmm/kofam/  
-dbcan_hmm_folder=/path/to/mantis/hmm/dbcan/  
 tigrfam_hmm_folder=/path/to/mantis/hmm/tigrfam/  
-resfams_hmm_folder=/path/to/mantis/hmm/resfams/  
 ````
 If you don't move any of these folders, don't worry about configuring this.  
 If you don't want all the hmm files to be used, you can change the path to 'NA', for example: `NOGT_hmm_folder=NA`
