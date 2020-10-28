@@ -1,7 +1,7 @@
 # Defining a similarity threshold
 
 
-In order to set a similarity threshold, we annotated all the Swiss-Prot reviewed proteins created after 2010 and checked which annotations contained Enzyme commission numbers, Gene ontology identifiers, or KEGG orthology identifiers. We then evaluated whether the text description of each annotation was similar and whether they agreed or disagreed in the previously listed identifiers. The similarity score of the annotation descriptions from Mantis and Swiss-Prot was calculated (0 to 1, 1 being very similar annotation descriptions) and plotted.
+In order to set a similarity threshold, we annotated all the Swiss-Prot reviewed proteins created after 2010 (as of 2020/04/14) and checked which annotations contained Enzyme commission numbers, Gene ontology identifiers, or KEGG orthology identifiers. We then evaluated whether the text description of each annotation was similar and whether they agreed or disagreed in the previously listed identifiers. The similarity score of the annotation descriptions from Mantis and Swiss-Prot was calculated (0 to 1, 1 being very similar annotation descriptions) and plotted.
 
 ![scatter_nlp](./Images/scatter_nlp.png)
 
