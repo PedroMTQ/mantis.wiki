@@ -78,11 +78,11 @@ Optional arguments:  --output_folder / -o
 
 ***Example***
 ````
-python mantis run_mantis -t mantis/tests/test_sample.faa -od "Escherichia coli"
+python mantis run_mantis -t mantis/tests/test_sample.faa -mc mantis/tests/test_hmm/test.hmm -od "Escherichia coli"
 ````
 ## Annotate multiple samples:
 ````
-python mantis/ run_mantis -t target.tsv -o output_folder
+python mantis/ run_mantis -t target.tsv -o output_folder -mc mantis/tests/test_hmm/test.hmm
 
 Mandatory arguments: --target / -t
 Optional arguments:  --output_folder / -o
