@@ -20,7 +20,6 @@
   * [What is the default e-value?][e_value]  
   * [How are hits generated?][hits_generation]
   * [How are hit consensus generated?][consensus_generation]
-  * [Defining a similarity threshold][similarity_threshold]
   * [A note on efficiency][efficiency]
   * [Project structure][project_structure]
 * [Copyright][copyright]
@@ -44,9 +43,8 @@
 [additional_info]: https://github.com/PedroMTQ/mantis/wiki/Additional-information  
 [reference_data]: https://github.com/PedroMTQ/mantis/wiki/Additional-information#reference-data  
 [e_value]: https://github.com/PedroMTQ/mantis/wiki/Additional-information#what-is-the-e-value-threshold  
-[hits_generation]: https://github.com/PedroMTQ/mantis/wiki/Additional-information#how-are-hits-generated  
-[consensus_generation]: https://github.com/PedroMTQ/mantis/wiki/Additional-information#how-are-hit-consensus-generated  
-[similarity_threshold]: https://github.com/PedroMTQ/mantis/wiki/Similarity-threshold  
+[hits_generation]: https://github.com/PedroMTQ/mantis/wiki/Additional-information#intra-hmms-hit-processing  
+[consensus_generation]: https://github.com/PedroMTQ/mantis/wiki/Additional-information#inter-hmms-hit-processing  
 [efficiency]: https://github.com/PedroMTQ/mantis/wiki/Additional-information#notes-on-efficiency  
 [project_structure]: https://github.com/PedroMTQ/mantis/wiki/Project-structure-and-architecture  
 [copyright]: https://github.com/PedroMTQ/mantis/wiki/Copyright  

@@ -13,7 +13,7 @@ This tool requires a **Conda** environment with the following packages:
 A conda environment is available - `mantis_env.yml`.  
 
 ## How much space do we need?
-The lineage annotation requires quite a lot of space since NOG's HMM database is quite extensive. For the taxonomy you will need around 2.8 terabytes. The rest of the HMMs only take up around 200 gibabytes. To check default datasets see [Reference data](https://github.com/PedroMTQ/mantis/wiki/Additional-information#reference-data)  
+The lineage annotation with eggNOG requires a lot of space since eggNOG's HMM database is quite extensive. For the taxonomy you will need around 1.5 terabytes. The rest of the HMMs only take up around 27 gibabytes. To check default datasets see [Reference data](https://github.com/PedroMTQ/mantis/wiki/Additional-information#reference-data)  
 You don't need to use all of this data though!
 
 
@@ -58,22 +58,19 @@ envs_dirs:
 
 After running `setup_databases` you may wish to move data around, if so, make sure you change all these paths:
 ````
-uniprot_folder=/path/to/mantis/Resources/Uniprot/  
-go_obo_folder=/path/to/mantis/Resources/Gene_Ontology/  
 ncbi_dmp_path_folder=/path/to/mantis/Resources/NCBI/  
 default_hmms_folder=/path/to/mantis/hmm/  
-NOGT_hmm_folder=/path/to/mantis/hmm/NOGT/    
-NOGG_hmm_folder=/path/to/mantis/hmm/NOGG/  
+nog_hmm_folder=/path/to/mantis/hmm/nog/  
+ncbi_hmm_folder=/path/to/mantis/hmm/ncbi/  
 pfam_hmm_folder=/path/to/mantis/hmm/pfam/  
 kofam_hmm_folder=/path/to/mantis/hmm/kofam/  
 tigrfam_hmm_folder=/path/to/mantis/hmm/tigrfam/  
 ````
 If you don't move any of these folders, don't worry about configuring this.  
-If you don't want all the hmm files to be used, you can change the path to 'NA', for example: `NOGT_hmm_folder=NA`
+If you don't want all the hmm files to be used, you can change the path to 'NA', for example: `nog_hmm_folder=NA`
 
 **Important**: All of the default hmms belong to their respective authors, I haven't compiled any of this data, I'm merely distributing it in a more automated manner! Make sure you cite them when using this tool/their data.
 
-`NOGT` is the collection of taxon specific HMMs, `NOGG` the collection of all HMMs.
 
 ## Custom hmms
 ````
@@ -95,19 +92,34 @@ In the first column there should be the HMM name, in the columns that come after
 For the custom metadata to be recognized please place the custom metadata in the same folder as the custom hmm file and use the same name but with a `.tsv` extension, for example: `path/to/custom_hmm/custom.hmm` and `path/to/custom_hmm/custom.tsv`.  
 The metadata tsv files should have the following format:
 
-| HMM_profile  | Metadata_type_1 | Metadata_type_2 | Metadata_type_3 |
+| HMM_profile  | enzyme_ec | kegg_ko | description |
 | :-------------: | :-------------: | :-------------: | :-------------: |
 | HMM_1  | 2.1.15.64  |  | this is a description  |
 | HMM_1  | 3.2.9.13  | KO0002  | this is a description  |
 
-An experienced user can add their linking method to the `MANTIS_Interpreter.py` . You can also post an issue in this repository and I can try to write a linking method for your custom hmm.
+
+Currently Mantis uses all these ID types:
+- kegg_map_lineage
+- kegg_ko
+- description
+- kegg_cazy
+- eggnog
+- go
+- cog
+- pfam
+- tigrfam
+- tcdb
+- enzyme_ec
+
+Please make sure you use the same format when adding your custom metadata tsv. Other links are supported but may not be properly recognized during consensus generation.
+
 
 ## Setting HMMs weight
 
 When generating the consensus, some HMMs can be given more weight, this is important because some HMMs are more specific than others.
 By default NOG has the most weight since its HMMs are specific to taxon.  
 To configure the weight of an HMM simply change the MANTIS.config file:  
-- example: **NOGT**_hmm_folder should be `NOGT_weight=X` where X is the weight of the HMM (0-1)  
+- example: **nog**_hmm_folder should be `nog_weight=X` where X is the weight of the HMM (0-1)  
 - example: custom_hmm=path/to/**customHMM**.hmm should be `customHMM_weight=X` where X is the weight of the HMM (0-1)
 
 In essence make sure the  names of the weights correspond to the path of the HMMs.  

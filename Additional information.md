@@ -1,12 +1,13 @@
 # Additional information
 
 ## Reference data
-Mantis uses several default data sources, to stop using these data sources add `NA` to the default hmm path you'd like to stop using, for example: `NOGT_hmm_folder=NA`  
+Mantis uses several default data sources, to stop using these data sources add `NA` to the default hmm path you'd like to stop using, for example: `nog_hmm_folder=NA`  
 The default hmm data sources are:   
 - Pfam
 - KOfam
 - TIGRfam
-- EGGNOG
+- eggNOG
+- NCBI's protein family models (NPFM)
 
 It also uses a list of [essential genes](https://raw.githubusercontent.com/MadsAlbertsen/multi-metagenome/master/R.data.generation/essential.hmm) to identify HMM profile matches that correspond to previously identified essential genes.
 To identify the taxonomic lineage it uses NCBI's taxonmic lineage found [here](https://ftp.ncbi.nlm.nih.gov/pub/taxonomy/new_taxdump).
@@ -24,9 +25,9 @@ You can set the evalue to 'dynamic' so that the e-value threshold changes accord
 
 Since fasta files are split into chunks, the e-value needs to be adjusted. This is why, for the same hmm hit, you will see different e-values from HMMER's domtblout to Mantis.
 
-## How are hits generated?
+## Inter-HMMs hit processing
 
-Possible combination hits are recursively generated similarly to how all possible combinations would be generated.
+Possible combination hits are generated using the depth-first search (`DFS`) algorithm.
 Combination of hits are chosen according to 3 different metrics, according to what defines a "good combination":
  - High coverage;  
  - Low e-value;  
@@ -63,116 +64,49 @@ The adapted algorithm is as follows:
 3. Can combination be expanded? Go to 2; otherwise go to 4
 4. Return possible combinations
 
-Please see the function `add_to_combo` to check code.
-
 However, there are cases when this improved algorithm may not be feasible either (even with Cython):
 - Long query sequence
 - Low hit coverage
 - High number of hits
 
-If the previous algorithm doesn't finish within 1 minute, a lazy algorithm comes into play:
+If the previous algorithm doesn't finish within 1 minute, another algorithm (`heuristic`) comes into play:
 1. Select lowest e-value hit and add it to the combination.
 2. Does hit overlap with our combination? If not, add it to combination
 3. Are there any hits left? If yes go to 1.
 
-When iterating through the hits, if a hit has the same or a slightly higher e-value but higher coverage, this hit would be considered better than the hit with the lowest e-value; this flexible threshold is defined by the `acceptable_range` variable.
-The default value is 0.05 but you can define another value, including 0 to remove this flexibility.
-
-**Important**: keep in mind that the best hits selection only occurs within the same data source HMM (that's why it's important to merge the several HMMs profiles of one data source into one single HMM).  
-
-
 To see how this works, check `MANTIS_Processor.py`.
+
+
+### Hit processing algorithms
+
+The user is free to select from the 3 different hit processing algorithms `dfs`,`heuristic`, and `bpo`. The first two were previously introduced, the `bpo` algorithm only selects the most significant hit (potentially ignoring multiple domains).
+The `dfs` provides the best results, however the `heuristic` is close behind, therefore for shorter runtimes we advise running the latter.
+
 
 
 ## How are hit consensus generated?
 
 As previously explained, Mantis can get non-overlapping hits from the same HMM source. However, since Mantis uses a lot of different HMM sources, there might not be a consensus between them.
-That is why it is crucial to find a way to find some sort of consensus between the different HMM sources.  
-The initial step is to identify the best hits for the current query using the same algorithm employed for finding non-overlapping hits. This guarantees that the consensus has the best possible hits amongst all HMM sources.  
-In the next step all the remaining hits are cycled through and the consensus is extended (given that the hit is similar to the consensus).   
+That is why it is crucial to find a way to find some sort of consensus between the different HMM sources.
+The initial step is consists in pooling all sequence hits together, and finding the best combination. The best combination uses the same equation from [Intra-HMMs hit processing](https://github.com/PedroMTQ/mantis/wiki/Additional-information#intra-hmms-hit-processing). However, 3 additional variables are added, `Hit consistency`, `HMM reference weight`, and `Metadata quality`.
+`Hit consistency` corresponds to the amount of hits (among all hits) that have metadata consistent with the hits in the current combination of hits. `HMM reference weight` refers to the average weight of all HMM sources in the current combination of hits (the weight can be customized by the user). `Metadata quality` corresponds to the average metadata quality of all the hits in the combination (0.25 for hits without any metadata, 0.5 for hits with only a free-text functional description in their metadata, 0.75 for hits with IDs in their metadata, 1 for hits that contain IDs and free-text functional descriptions in their metadata).
 
-To find the consensus a two-fold approach was used:  
+Metadata consistency is found in two manners:
 - Consensus between identifiers
 - Consensus between free-text description
 
-The consensus between identifiers is simply calculated by identifying intersections between the different sources.
-On the other hand, the consensus between the free-text uses a more advanced approach. It uses a text mining approach to compare the free-text between sources and identify possible matches.
+The first is done through a pairwise comparison of the IDs within hits metadata. If the hits share IDs (e.g. hit 1 contains ID1, hit 2 contains ID1 and ID2), then they are considered to be describing the same function, and will thus be merged during the consensus generation. Since some reference sources use an hierarchical approach to IDs, we set a limit of  up to 10 IDs of the same type (e.g. gene ontology ID). As an example, if we were to compare two annotations (from different references), one having 8 gene ontology IDs, the other 3, and each having 1 Pfam ID; during this step the gene ontology IDs would not be used for the consistency check between the references since the one of the annotations may contain unspecific IDs (e.g. gene ontology ID 0003674 - "molecular function"), instead only the Pfam ID would be compared. This avoids merging annotations with non-specific identifiers. 
+If no consistency of IDs is found then the free-text functional description are compared with [UniFunc](https://github.com/PedroMTQ/UniFunc). This tool outputs a similarity score, pairs of hits with a score above 0.9 are considered to be describing the same function.
 
-The natural language processing of the annotations free-text entails several steps:
-1. Annotation free text pre-processing:
-    - Split annotation into documents
-    - Remove identifiers
-    - Standardize punctuation
-    - Remove digits that are not attached to a token
-    - Standardize ion patterns
-    - Replace Roman numerals with Arabic numerals
-    - Divide document into groups of tokens
-    - Unite certain tokens (for example: “3” should be merged with “polymerase 3”)
-2. [Part-of-speech tagging](#part-of-speech-tagging)  
-    - pos_tag with [universal tagging](https://explosion.ai/blog/part-of-speech-pos-tagger-in-python) (contextual)
-    - [Wordnet](https://wordnet.princeton.edu/) tagging (independent)
-    - Choose best tag (Wordnet takes priority)
-    - Removal of unwanted tags (determiners, pronouns, particles, and conjunctions)
-3. [Token scoring](#token-scoring)
-    - Try to find synonyms (wordnet lexicon) shared between the 2 compared documents
-    - Build Term frequency- Inverse Document Frequency vectors (TF-IDF)
-4. [Similarity analysis](#similarity-analysis)
-    - Calculate cosine distance between the two scaled vectors
-    - Calculate Jaccard distance between the two sets of identifiers
-    - If similarity score is above the 0.8 consider, it a match
-5. [Consensus construction](#consensus-construction)
+After selecting the best combination of hits, each hit in the combination is expanded by merging it with other hits with consistent metatata.
 
-### Part-of-speech tagging
-
-Part-of-speech tagging (POST) is the method of lexically classifying tokens based on their definition and context. In the context of this application, the point is to eliminate tokens that are not relevant to the similarity analysis.  
-After pre-processing, tokens are tagged with a custom tagger [SequentialBackOffTagger](https://kite.com/python/docs/nltk.SequentialBackoffTagger) independent of context. This tagger uses [Wordnet’s lexicon](https://wordnet.princeton.edu/) to identify the most common lexical category of any given token.  
-Should a token be present in Wordnet’s lexicon, a list of synonyms and their lexical category is generated, for example:  
-
-`[(token,noun),(synonym1,noun) ,(synonym2,verb),(synonym3,adjective),(synonym4,noun)]`
-
-The token is then assigned the most common tag **noun**.  
-
-To adjust this lexicon to biological data, [gene ontology](http://purl.obolibrary.org/obo/go.obo) tokens are also added.  
-Untagged tokens are then contextually classified with a [Perceptron tagger](http://wiki.apertium.org/wiki/Perceptron_tagger). The classification obtained from this tagger is not optimal (as a pre-trained classifier is used), however, in the current context this is barely of consequence, as this tagger is merely used as a backup when no other tag is available. Optimally a new model would be trained, but unfortunately this would require heavy time-investment in building a training dataset.  
-The tokens tagged as being determiners, pronouns, particles, or conjunctions are removed.
-
-### Token scoring
-
-In this step, tokens are scored based on the “Term frequency- Inverse Document Frequency” technique. This allows the analysis on which tokens are more relevant to a certain annotation, which in turn allows for the identification of other annotations with the same similarly important tokens.
-
-TF-IDF measures the importance of a token to a document in a corpus. To summarize:
-- TF - Tokens that appear more often in a document should be more important. This is a local (document wide) metric.
-- IDF - tokens that appear in too many documents should be less important. This is a global (corpus wide) metric.
-
-TF-IDF is calculated with the following equation:
-
-![tf_idf_equation](Images/tf_idf_equation.png)
-
-- NT, times token appears in document
-- TT, total amount of tokens in document
-- TD, total amount of documents
-- DT, total amount of times a certain token appears in a document – frequency table
-
-The corpus used to build this metric were all the 561.911 reviewed proteins from Uniprot (as of 2020/04/14). After pre-processing, each protein annotation is split into tokens, and a token frequency table (DT) is calculated and saved into a file.
-
-The TF-IDF score is then locally scaled (min_max scaling relative to the document) so that we can better understand which tokens are more relevant within the analysed document.
+**Important** Hit consistency is restricted to hits that have at least 70% residues overlap (can be customized)
 
 
-### Similarity analysis
-
-Finally, we can then compare annotations from different sources, by calculating the [cosine distance](https://en.wikipedia.org/wiki/Cosine_similarity) between each pair of TF-IDF scaled vectors. Should the tokens they contain and their importance within the document be around the same, the annotations are classified as “identical”.
-Identifiers within the free-text description are also taken into account, via the [Jaccard distance metric](https://en.wikipedia.org/wiki/Jaccard_index). A simple intersection is not used as more general identifiers might lead to too many false positives.
-
-### Consensus construction
-
-In this manner we are able to construct groups of hits (from different sources) that match between either via identifiers or free-text descriptions. We then evaluate the quality of each group of consensuses and select the best one, taking into account:  
-- Percentage of the sequence covered by the hits in the consensus
-- Significance of the hits (e-value) in the consensus
-- Significance of the reference datasets
-- Number of different reference datasets in the consensus
 
 
-To see how this works, check `MANTIS_Consensus.py` and `MANTIS_NLP.py`.  
+
+To see how this works, check `MANTIS_Consensus.py`.  
 
 
 
@@ -185,7 +119,7 @@ What are the efficiency bottlenecks?
 - **Number of processes** - one would expect the ideal number of processes to be the same as the number of cores. Up to a certain point increasing the number of processes leads to speed gains, after around 2-3 times the number of cores there’s no more speed gain, increasing past this point can actually lead to severe efficiency decreases due to the overhead generated.
 - [Sample size](#splitting-sample-into-chunks) – a larger search space (more query sequences to compare against reference profiles) translates into a higher runtime. An iterative execution can’t possibly handle metagenomic samples in a high throughput scenario, it is essential to properly scale execution so that we can attain results within a reasonable amount of time.
 - [Amount of HMM profiles](#splitting-hmms-into-chunks) – again, a larger search space (more reference profiles to match against query sequences) translate into a higher run time.
-- **HMMER threads** - thread generation leads to some overhead; I've found that the sweet spot to be around 5 HMMER threads (master thread + 4).
+- **HMMER threads** - thread generation leads to some overhead; I've found that the sweet spot to be around 1-2 HMMER threads. Since Mantis is already parallellized, HMMER doesn't have enough cores to run in parallel, so additional threads just generate unnecessary overhead.
 
 ### Workflow design
 
@@ -208,11 +142,8 @@ Sample and HMMs splitting achieve quasi-optimal queue balancing.
 ### Downsides of multiprocessing
 
 Multiprocessing sounds amazing on paper, and, for specific cases, it can indeed be a wonderful tool! It does however have some downfalls:
-- Higher RAM consumption due to process spawning (normally nothing to be worried about)
-- Minor calculation errors due to intermediate roundings. An anecdotal example:
-    - when splitting the fasta into chunks: fasta with 20 sequences, hit had an i-evalue of 5.98e-52
-    - when splitting the fasta into chunks: fasta with 24 sequences, hit had an i-evalue of 5.7e-52
-    - when the fasta was not split: hit had an i-evalue of 5.8 e-52  
+- Higher RAM consumption due to process spawning (normally nothing to be worried about);
+- Minor calculation errors due to intermediate roundings;
 - Higher disk memory consumption due to the generation of intermediate files and  splitting HMMs into chunks.
 
 Since these are minor issues, for optimal efficiency, multiprocessing is still widely used within Mantis.
@@ -220,4 +151,4 @@ Since these are minor issues, for optimal efficiency, multiprocessing is still w
 
 #### Using multiple physical nodes?
 
-Mantis can't run on multiple physical nodes since multiprocessing requires data to be shared between processes. This can't be achieved with the current implementation, but could potentially be introduced with an OpenMPI implementation.
+Mantis can't run on multiple physical nodes since multiprocessing requires data to be shared between processes. This can't be achieved with the current implementation, but could potentially be introduced with an MPI implementation.

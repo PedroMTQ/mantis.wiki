@@ -1,6 +1,5 @@
 # MANTIS
-![overview_small](./Images/mantis_icon_small.png)
-
+![mantis_icon_small](./Images/mantis_icon_small.png)
 
 
 This tool can be used for protein function annotation, it is a standalone tool that uses HMMER to match sequences against multiple reference datasets. It accepts as input an aminoacids sequence fasta.  
@@ -8,7 +7,7 @@ The main goals of this tool are to:
 - consider multiple protein domains
 - annotate with taxonomy resolution
 - use different reference datasets and provide a consensus annotation
-- be easy to setup and/or customize
+- be easy to setup and customize
 - scale well with multiple samples and/or metagenomes
 
 
@@ -21,16 +20,9 @@ If you have only loose reads, you need to assemble them first; when you have ass
 - [Functions](#functions)
 - [Further details](#further-details)
 
-
-### Paper
-Paper data is available [here](./Resources/mantis_data.7z). Paper will be published at a later date.
-
-
 # Workflow overview
 
 ![overview_small](./Images/overview_small.png)
-
-
 
 # Straight to the point
 ### Requirements
@@ -47,13 +39,11 @@ Paper data is available [here](./Resources/mantis_data.7z). Paper will be publis
 
 
 ### Quick configuration
-1. `git clone git@github.com:PedroMTQ/mantis.git`  
+1. `git clone ssh://git@git-r3lab-server.uni.lu:8022/pedro.queiros/mantis.git`  
 2. Go to cloned mantis folder and run `conda env create -f mantis_env.yml`
 3. Run `conda activate mantis_env`
 4. Go up one folder and run `python mantis setup_databases`
 5. Run `python mantis run_mantis -t target_faa`
-
-The step 1. is essential for the correct download of `NOG_sql.tar.gz` in the Resources folder. An alternative to lfs is to manually download the file and place it in the mantis/Resources folder.
 
 
 **Custom hmms**  
@@ -87,19 +77,19 @@ python  mantis/  merge_hmm_folder -t target
 ````
 python mantis/ run_mantis -t target.faa -o output_folder-od organism_details -et evalue_threshold -ar acceptable_range -ov overlap_value -mc custom_MANTIS.config    
 ````
-*example*: `python mantis run_mantis -t mantis/tests/test_sample.faa -thmm mantis/tests/test_hmm/test.hmm -od "Escherichia coli"`
+*example*: `python mantis run_mantis -t mantis/tests/test_sample.faa -od "Escherichia coli"`
 
 **6. Annotate multiple samples**  
 ````
 python mantis/ run_mantis -t target.tsv -o output_folder -et evalue_threshold -ar acceptable_range -ov overlap_value -mc custom_MANTIS.config
 ````
-*example*: `python mantis run_mantis -t mantis/tests/test_file.tsv -thmm mantis/tests/test_hmm/test.hmm`
+*example*: `python mantis run_mantis -t mantis/tests/test_file.tsv`
 
 ### Output files  
 
 There are 3 output files:
  - `output_annotation.tsv`, which has all hits and their coordinates and e-values;
- - `interpreted_annotation.tsv` which has all hits, their coordinates and e-value, as well as the respective hit metadata;
+ - `integrated_annotation.tsv` which has all hits, their coordinates and e-value, as well as the respective hit metadata;
 - `consensus_annotation.tsv` which has all hits and their respective metadata from the best hmm sources consensus.  
 
 The first two files can have the same query sequence in several lines (query sequence/hmm source) while the `consensus_annotation.tsv` will only have one line per query sequence (consensus/query).
@@ -124,8 +114,8 @@ The first two files can have the same query sequence in several lines (query seq
 * [Additional information](https://github.com/PedroMTQ/mantis/wiki/Additional-information)  
   * [Reference data](https://github.com/PedroMTQ/mantis/wiki/Additional-information#reference-data)  
   * [What is the default e-value?](https://github.com/PedroMTQ/mantis/wiki/Additional-information#what-is-the-e-value-threshold)  
-  * [How are hits generated?](https://github.com/PedroMTQ/mantis/wiki/Additional-information#how-are-hits-generated)  
-  * [How are hit consensus generated?](https://github.com/PedroMTQ/mantis/wiki/Additional-information#how-are-hit-consensus-generated)  
+  * [Intra-HMMs hit processing](https://github.com/PedroMTQ/mantis/wiki/Additional-information#intra-hmms-hit-processing)  
+  * [Inter-HMMs hit processing](https://github.com/PedroMTQ/mantis/wiki/Additional-information#inter-hmms-hit-processing)  
   * [A note on efficiency](https://github.com/PedroMTQ/mantis/wiki/Additional-information#notes-on-efficiency)  
 * [Project structure and architecture](https://github.com/PedroMTQ/mantis/wiki/Project-structure-and-architecture)  
 * [Copyright](https://github.com/PedroMTQ/mantis/wiki/Copyright)  
@@ -142,5 +132,4 @@ This project is available under the [MIT license](https://github.com/PedroMTQ/ma
 >3. The Pfam protein families database in 2019: S. El-Gebali, J. Mistry, A. Bateman, S.R. Eddy, A. Luciani, S.C. Potter, M. Qureshi, L.J. Richardson, G.A. Salazar, A. Smart, E.L.L. Sonnhammer, L. Hirsh, L. Paladin, D. Piovesan, S.C.E. Tosatto, R.D. Finn Nucleic Acids Research (2019)  https://doi.org/10.1093/nar/gky995
 >4. Haft DH, Loftus BJ, Richardson DL, et al. TIGRFAMs: a protein family resource for the functional identification of proteins. Nucleic Acids Res. 2001;29(1):41–43. https://doi.org/10.1093/nar/29.1.41
 >5. Aramaki T., Blanc-Mathieu R., Endo H., Ohkubo K., Kanehisa M., Goto S., Ogata H. KofamKOALA: KEGG ortholog assignment based on profile HMM and adaptive score threshold. Bioinformatics. 2019 Nov 19. pii: btz859. https://doi.org/10.1093/bioinformatics/btz859.
->6. Albertsen, M., Hugenholtz, P., Skarshewski, A. et al. Genome sequences of rare, uncultured bacteria obtained by differential coverage binning of multiple metagenomes. Nat Biotechnol 31, 533–538 (2013). https://doi.org/10.1038/nbt.2579
->7. W. Arndt, "Modifying HMMER3 to Run Efficiently on the Cori Supercomputer Using OpenMP Tasking," 2018 IEEE International Parallel and Distributed Processing Symposium Workshops (IPDPSW), Vancouver, BC, 2018, pp. 239-246. https://doi.org/10.1109/IPDPSW.2018.00048
+> 6. Lu S, Wang J, Chitsaz F, Derbyshire MK, Geer RC, Gonzales NR, Gwadz M, Hurwitz DI, Marchler GH, Song JS, Thanki N, Yamashita RA, Yang M, Zhang D, Zheng C, Lanczycki CJ, Marchler-Bauer A. CDD/SPARCLE: the conserved domain database in 2020. Nucleic Acids Res. 2020 Jan 8;48(D1):D265-D268. doi: 10.1093/nar/gkz991. PMID: 31777944; PMCID: PMC6943070.

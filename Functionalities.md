@@ -20,7 +20,7 @@ This method will download and unzip all the default data into their respective p
 This execution mode takes into account the existing data it has downloaded and generated, if for some reason you'd like to download all the data again, use  `-f` or `--force_download` .  
 You can use `-cs` or `--chunk_size` to set the amount of HMM profiles per chunk. By default each HMM chunk will have 5000 profiles, this allows better throughput as it ensures resources saturation.
 
-**Note:** It's usually good practice to check your installation with `python  mantis/  check_installation`, if something has failed you should run `python  mantis/  setup_databases` again.
+**Note:** It's usually good practice to check your installation with `python  mantis/  check_installation`, if something has failed you should run `python  mantis/  setup_databases` again. You can then run `python  mantis/  run_test` just to be extra sure Mantis runs smoothly.
 
 
 
@@ -29,6 +29,12 @@ You can use `-cs` or `--chunk_size` to set the amount of HMM profiles per chunk.
 python  mantis/  check_installation
 ````
 This method will check the paths from the **MANTIS.config** and check the installed custom HMMs.
+
+## Test run:
+````
+python  mantis/  run_test
+````
+This method will annotate a test sample with test HMMs.
 
 ## Merge HMM folder:
 ````
@@ -45,31 +51,45 @@ python mantis/ run_mantis -t target.faa -o output_folder -od organism_details
 
 Mandatory arguments: --target / -t
 Optional arguments:  --output_folder / -o
-                     --organism_details / -od
-                     --evalue_threshold / -et
-                     --acceptable_range / -ar
-                     --overlap_value / -ov
-                     --target_hmm / -thmm
-                     --delete_files / -d
                      --mantis_config / -mc
+                     --evalue_threshold / -et
+                     --overlap_value / -ov
+                     --minimum_consensus_overlap / -mco
+                     --domain_algorithm / -da
+                     --time_limit / -tl
+                     --organism_details / -od
+                     --keep_files / -k
+                     --skip_consensus / -sk
+                     --no_unifunc / -nuf
+                     --no_consensus_expansion / -nce
+                     --kegg_matrix / -km
                      --default_workers / -dw
                      --chunk_size / -cs
                      --hmmer_threads / -ht
+                     --cores / -c
+                     --memory / -m
 ````
 
 
 - **target** Mantis will run on the `target` fasta path.  
 - **output_folder** If no output folder is provided, data will be saved to the `current_path/target_date_time`.  
-- **organism_details** this variable is used for determining which hmms to use during taxonomic specific annotation. It accepts an NCBI ID or an organism name; if a string contains a blank space please include the string within quotes (e.g. "genus species"). Any taxon level can be provided. If none are provided, only the general HMMs are used.   
-- **evalue_threshold** see [what is the default e-value?](https://github.com/PedroMTQ/mantis/wiki/Additional-information#what-is-the-e-value-threshold)  
-- **acceptable_range**  see [wow are hits generated?](https://github.com/PedroMTQ/mantis/wiki/Additional-information#how-are-hits-generated)  
-- **overlap_value** If you would like to allow partial overlap between hits, please use `--overlap_value <overlap_value>` or `-ov <overlap_value>`. Default is 0.1, maximum is 0.3.  
-- **target_hmm** If you would like to annotate your sample with only one hmm, please use `--target_hmm <absolute path to hmm>` or `-thmm <absolute path to hmm>`. This is mostly used for testing purposes.  
-- **delete_files** use this option to delete extra output files  
 - **mantis_config** use this option to use a custom MANTIS.config file  
-- **default_workers** use this to set the amount of processes that will run HMMER (calculated automatically).This is mostly used for testing purposes. If you set it to 1, Mantis will run HMMER without parallelization.  
+- **evalue_threshold** see [what is the default e-value?](https://github.com/PedroMTQ/mantis/wiki/Additional-information#what-is-the-e-value-threshold)  
+- **overlap_value** If you would like to allow partial overlap between hits. Default is 0.1, maximum is 0.3.  
+- **minimum_consensus_overlap** If you would like to set your own value for minimum residues overlap during consensus generation. Default is 0.7, 0 to accept any consistent hit, regardless of residues overlap.  
+- **domain_algorithm** If you would like to choose another algorithm for processing hits. Default is `dfs`, please see [Intra-HMMs hit processing](https://github.com/PedroMTQ/mantis/wiki/Additional-information#intra-hmms-hit-processing).
+- **time_limit** If you would like to set a time limit for the dfs algorithm. Default is 60 seconds.  
+- **organism_details** this variable is used for determining which hmms to use during taxonomic specific annotation. It accepts an NCBI ID or an organism name; if a string contains a blank space please include the string within quotes (e.g. "genus species"). Any taxon level can be provided. If none are provided, only the general HMMs are used.   
+- **keep_files** use this option to keep extra output files  
+- **skip_consensus** use this option to skip the generation of the `consensus_output.tsv` file  
+- **no_unifunc** use this option to not use UniFunc for similarity analysis of functional descriptions during consensus generation
+- **no_consensus_expansion** use this option to skip expansion of hits during consensus generation. A `consensus_output.tsv` file is still generated, however hits are not expanded based on their functional similarity to other hits (e.g. if two hits for the same residues point towards the same function, since we skip hit expansion, only one of those is kept, otherwise hits both would be kept)  
+- **kegg_matrix** use this option to generate a KEGG module completeness matrix, please see [KEGG module completeness](https://github.com/PedroMTQ/mantis/wiki/output#kegg-module-completeness)
+- **default_workers** use this to set the number of virtual workers used by Mantis. This is different from the physical <cores>. Default number of workers corresponds to the number of physical cores.
 - **chunk_size** use this to set the size of the chunks that your sample files will be divided in. 1000 sequences per chunk by default.  
-- **hmmer_threads** use this to set the number of threads used by HMMER. 5 by default.
+- **hmmer_threads** use this to set the number of threads used by HMMER. 1 by default.
+- **cores** use this to set the number of physical cores used by Mantis. Mantis uses all available physical cores by default.
+- **memory** use this to set the amount of RAM used by Mantis (in GB). Mantis uses all available RAM by default.
 
 
 
@@ -78,36 +98,57 @@ Optional arguments:  --output_folder / -o
 
 ***Example***
 ````
-python mantis run_mantis -t mantis/tests/test_sample.faa -thmm mantis/tests/test_hmm/test.hmm -od "Escherichia coli"
+python mantis run_mantis -t mantis/tests/test_sample.faa -od "Escherichia coli"
 ````
 ## Annotate multiple samples:
 ````
-python mantis/ run_mantis -t target.tsv -o output_folder -thmm mantis/tests/test_hmm/test.hmm
+python mantis/ run_mantis -t target.tsv -o output_folder
 
 Mandatory arguments: --target / -t
 Optional arguments:  --output_folder / -o
-                     --evalue_threshold / -et
-                     --acceptable_range / -ar
-                     --overlap_value / -ov
-                     --target_hmm / -thmm
-                     --delete_files / -d
                      --mantis_config / -mc
+                     --evalue_threshold / -et
+                     --overlap_value / -ov
+                     --minimum_consensus_overlap / -mco
+                     --domain_algorithm / -da
+                     --time_limit / -tl
+                     --organism_details / -od
+                     --keep_files / -k
+                     --skip_consensus / -sk
+                     --no_unifunc / -nuf
+                     --no_consensus_expansion / -nce
+                     --kegg_matrix / -km
                      --default_workers / -dw
                      --chunk_size / -cs
                      --hmmer_threads / -ht
+                     --cores / -c
+                     --memory / -m
 ````
 
-- **target** Mantis will parse `target` and annotate the respective fasta file paths.  			 
-- **output_folder** If no output folder is provided, data will be saved to the `current_path/target_date_time/query_name`.  
-- **evalue_threshold** see [what is the default e-value?](https://github.com/PedroMTQ/mantis/wiki/Additional-information#what-is-the-e-value-threshold)  
-- **acceptable_range**  see [wow are hits generated?](https://github.com/PedroMTQ/mantis/wiki/Additional-information#how-are-hits-generated)  
-- **overlap_value** If you would like to allow partial overlap between hits, please use `--overlap_value <overlap_value>` or `-ov <overlap_value>`. Default is 0.1, maximum is 0.3.  
-- **target_hmm** If you would like to annotate your sample with only one hmm, please use `--target_hmm <absolute path to hmm>` or `-thmm <absolute path to hmm>`. This is mostly used for testing purposes.  
-- **delete_files** use this option to delete extra output files  
+
+- **target** Mantis will run on the `target` fasta path.  
+- **output_folder** If no output folder is provided, data will be saved to the `current_path/target_date_time`.  
 - **mantis_config** use this option to use a custom MANTIS.config file  
-- **default_workers** use this to set the amount of processes that will run HMMER (calculated automatically).This is mostly used for testing purposes. If you set it to 1, Mantis will run HMMER without parallelization.  
+- **evalue_threshold** see [what is the default e-value?](https://github.com/PedroMTQ/mantis/wiki/Additional-information#what-is-the-e-value-threshold)  
+- **overlap_value** If you would like to allow partial overlap between hits. Default is 0.1, maximum is 0.3.  
+- **minimum_consensus_overlap** If you would like to set your own value for minimum residues overlap during consensus generation. Default is 0.7, 0 to accept any consistent hit, regardless of residues overlap.  
+- **domain_algorithm** If you would like to choose another algorithm for processing hits. Default is `dfs`, please see [Intra-HMMs hit processing](https://github.com/PedroMTQ/mantis/wiki/Additional-information#intra-hmms-hit-processing).
+- **time_limit** If you would like to set a time limit for the dfs algorithm. Default is 60 seconds.  
+- **organism_details** this variable is used for determining which hmms to use during taxonomic specific annotation. It accepts an NCBI ID or an organism name; if a string contains a blank space please include the string within quotes (e.g. "genus species"). Any taxon level can be provided. If none are provided, only the general HMMs are used.   
+- **keep_files** use this option to keep extra output files  
+- **skip_consensus** use this option to skip the generation of the `consensus_output.tsv` file  
+- **no_unifunc** use this option to not use UniFunc for similarity analysis of functional descriptions during consensus generation
+- **no_consensus_expansion** use this option to skip expansion of hits during consensus generation. A `consensus_output.tsv` file is still generated, however hits are not expanded based on their functional similarity to other hits (e.g. if two hits for the same residues point towards the same function, since we skip hit expansion, only one of those is kept, otherwise hits both would be kept)  
+- **kegg_matrix** use this option to generate a KEGG module completeness matrix, please see [KEGG module completeness](https://github.com/PedroMTQ/mantis/wiki/output#kegg-module-completeness)
+- **default_workers** use this to set the number of virtual workers used by Mantis. This is different from the physical <cores>. Default number of workers corresponds to the number of physical cores.
 - **chunk_size** use this to set the size of the chunks that your sample files will be divided in. 1000 sequences per chunk by default.  
-- **hmmer_threads** use this to set the number of threads used by HMMER. 5 by default.
+- **hmmer_threads** use this to set the number of threads used by HMMER. 1 by default.
+- **cores** use this to set the number of physical cores used by Mantis. Mantis uses all available physical cores by default.
+- **memory** use this to set the amount of RAM used by Mantis (in GB). Mantis uses all available RAM by default.
+
+
+
+
 
 
 The `target` tsv file should have the following format:
