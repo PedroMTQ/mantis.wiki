@@ -39,7 +39,7 @@ If you have only loose reads, you need to assemble them first; when you have ass
 
 
 ### Quick configuration
-1. `git clone ssh://git@git-r3lab-server.uni.lu:8022/pedro.queiros/mantis.git`  
+1. `git clone git@github.com:PedroMTQ/mantis.git`  
 2. Go to cloned mantis folder and run `conda env create -f mantis_env.yml`
 3. Run `conda activate mantis_env`
 4. Go up one folder and run `python mantis setup_databases`
