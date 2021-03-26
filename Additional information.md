@@ -28,7 +28,7 @@ You can set the evalue to 'dynamic' so that the e-value threshold changes accord
 
 Since fasta files are split into chunks, the e-value needs to be adjusted. This is why, for the same hmm hit, you will see different e-values from HMMER's domtblout to Mantis.
 
-## Inter-HMMs hit processing
+## Intra-HMMs hit processing
 
 Possible combination hits are generated using the depth-first search (`DFS`) algorithm.
 Combination of hits are chosen according to 3 different metrics, according to what defines a "good combination":
@@ -87,7 +87,7 @@ The `dfs` provides the best results, however the `heuristic` is close behind, th
 
 
 
-## How are hit consensus generated?
+## Inter-HMMs hit processing
 
 As previously explained, Mantis can get non-overlapping hits from the same HMM source. However, since Mantis uses a lot of different HMM sources, there might not be a consensus between them.
 That is why it is crucial to find a way to find some sort of consensus between the different HMM sources.
