@@ -11,8 +11,8 @@ The default hmm data sources are:
 
 It also uses a list of [essential genes](https://raw.githubusercontent.com/MadsAlbertsen/multi-metagenome/master/R.data.generation/essential.hmm) to identify HMM profile matches that correspond to previously identified essential genes.  
 To identify the taxonomic lineage it uses NCBI's taxonmic lineage found [here](https://ftp.ncbi.nlm.nih.gov/pub/taxonomy/new_taxdump).  
-Since downloading all the eggNOG reference data may be beyond your usage scope, you can edit the MANTIS.config file to only include part of the database. To do so, insert a list of IDs  or organism names in the MANTIS.config file line `nog_tax`. If an organism name is introduced, an automatic web search retrieves the respective NCBI ID. A lineage for each NCBI ID is then generated and all TSHMMs are downloaded and compiled. The line `nog_tax` is commented by default.
- 
+
+A general HMM is created for the eggNOG and NPFM compendiums, this general HMM contains all the non-redundant HMMs from the top level NCBI taxons: 2157 (Archaea), 2 (Bacteria), 2759 (Eukaryota), 10239 (Viruses), 28384 (Others), and 12908 (Unclassified).
 
 Respective citations can be found in [References and Acknowledgements](https://github.com/PedroMTQ/mantis/wiki/Home#References-and-acknowledgements)
 

@@ -38,7 +38,7 @@ To customize your installation (setting installation paths or removing certain H
 # Configuration
 The **MANTIS.config** allows the user to edit and add custom HMMs. An example config file is included, please use the same syntax, otherwise configuration won't be taken into account.
 
-Mantis comes with a MANTIS.config file which serves as the default to all the users in the system. You can configure your own MANTIS.config file by copying this file and editing it as you wish. Afterwards you can just add `-mc <path/to/edited_MANTIS.config>`.  
+Mantis comes with a MANTIS.config file which serves as the default to all the users in the system. You can configure your own MANTIS.config file by copying this file and editing it as you wish. Afterwards you can just add `-mc <path/to/edited_MANTIS.config>`.
 
 ## Conda environment  
 
@@ -53,6 +53,16 @@ Future Mantis users now need to tot hef following:
 envs_dirs:  
     - path/to/group/folder/  
 ````
+
+## Restricting eggNOG HMMs download
+
+Downloading the whole eggNOG compendium of HMMs may not be beyond your usage scope, e.g., you are only annotating a few seelect taxon. Therefore you have the option of selecting only the eggNOG HMMs you want to download. 
+ To do so, insert a list of IDs  or organism names in the `MANTIS.config` file line `nog_tax=`. If an organism name is introduced, an automatic web search retrieves the respective NCBI ID. A lineage for each NCBI ID is then generated and all the required TSHMMs are downloaded. The line `nog_tax` is commented by default.
+
+Please keep in mind that this will also restrict the general eggNOG HMM. When downloading the full eggNOG compendium, the general eggNOG HMM will contain all non-redundant HMMs from 2157 (Archaea), 2 (Bacteria), 2759 (Eukaryota), 10239 (Viruses), 28384 (Others), and 12908 (Unclassified). However, when restricting the taxon with `nog_tax`, the general HMM will only contain the top-level HMMs from the selected taxa. For example, if using `nog_tax=562`, the general eggNOG HMM will only contain the HMMs from taxon `2` since the taxonomic lineage of the NCBI taxon `562` corresponds to `2 - 1224 - 1236 - 91347 - 543 - 561 - 562`.
+
+This will not affect the NPFM TSHMMs download.
+ 
 
 ## Setting your own paths
 
