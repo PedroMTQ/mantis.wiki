@@ -83,12 +83,20 @@ If you don't want all the hmm files to be used, you can change the path to 'NA',
 
 
 ## Custom hmms
-````
-custom_hmms_folder=/path/to/mantis/hmm/custom_hmms/  
-custom_hmm=/path/to/HMM_folder/file.hmm
-````
-Custom hmms can be added in **MANTIS.config** by adding their absolute path, alternatively you may add them to the **custom_hmms** folder.
-This tool will read the folders within the custom hmms folder and use the .hmm stored in each of those folders.  
+Custom HMMs can be added in **MANTIS.config** by adding their absolute path or folder path, for example:
+
+        custom_hmm=/path/to/hmm_folder/file.hmm
+        custom_hmm=/path/to/hmm_folder/
+
+Alternatively you may add them to the **custom_hmms** folder, for example:
+
+        Mantis/hmm/custom_hmms/custom1/custom1.hmm
+        Mantis/hmm/custom_hmms/custom2/custom2.hmm
+ 
+You may also redifine the **custom_hmms** folder path by adding your preferred path to `custom_hmms_folder` in the **MANTIS.config** file, for example:
+
+        custom_hmms_folder=path/to/custom_hmms/
+
 
 **Important:**  
 Remember to use HMMER's **hmmpress** on the custom hmms!  
