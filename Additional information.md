@@ -8,6 +8,8 @@ The default hmm data sources are:
 - TIGRfam
 - eggNOG
 - NCBI's protein family models (NPFM)
+- Transporter classification database (TCDB)
+
 
 It also uses a list of [essential genes](https://raw.githubusercontent.com/MadsAlbertsen/multi-metagenome/master/R.data.generation/essential.hmm) to identify HMM profile matches that correspond to previously identified essential genes.  
 To identify the taxonomic lineage it uses NCBI's taxonmic lineage found [here](https://ftp.ncbi.nlm.nih.gov/pub/taxonomy/new_taxdump).  
@@ -19,18 +21,19 @@ Respective citations can be found in [References and Acknowledgements](https://g
 
 ## What is the e-value threshold?
 
-We have found that setting the e-value to 1e-3 produces the best results. While this values gives a bigger list of hits, the most significant hits are still selected.
+We have found that setting the e-value to 1e-3 produces the best results with HMMER.
+While this values gives a bigger list of hits, the most significant hits are still selected.
+When using the Diamond homology search, the e-value threshold is set to dynamic by default as it was found to be [optimal](https://bmcbioinformatics.biomedcentral.com/articles/10.1186/s12859-020-3416-y). 
+The'dynamic' threshold changes according to the query sequence length, such that the e-value threshold correspond to 
+1e<sup>-sequence length/10</sup>
+
 This can however be set to another value by adding `-et evalue`.
-You can set the evalue to 'dynamic' so that the e-value threshold changes according to the query sequence length, such that:
-- if query sequence length <= 150:      e-value threshold = 1e<sup>-10</sup>
-- if query sequence length >= 250:    e-value threshold = 1e<sup>-25</sup>
-- else:                   e-value threshold = 1e<sup>-query sequence length/10</sup>
 
-Since fasta files are split into chunks, the e-value needs to be adjusted. This is why, for the same hmm hit, you will see different e-values from HMMER's domtblout to Mantis.
+In HMMER and Diamond, the resulting e-value is scaled to sample size. For HMMER, hmmsearch is used; hmmsearch is automatically scaled to e-value (if doing homology search for a chunk, the e-value is divided by the chunk size and then multiplied by the original sample size). For Diamond, the e-value is first scaled by using Diamond's `blastp` with `--dbsize 1` and then multiplying it by the number of residues in the original sample.
 
-## Intra-HMMs hit processing
+## Intra-reference hit processing
 
-Possible combination hits are generated using the depth-first search (`DFS`) algorithm.
+Possible combinations of hits are generated using the depth-first search (`DFS`) algorithm.
 Combination of hits are chosen according to 3 different metrics, according to what defines a "good combination":
  - High coverage;  
  - Low e-value;  
@@ -87,12 +90,12 @@ The `dfs` provides the best results, however the `heuristic` is close behind, th
 
 
 
-## Inter-HMMs hit processing
+## Inter-Reference hit processing
 
-As previously explained, Mantis can get non-overlapping hits from the same HMM source. However, since Mantis uses a lot of different HMM sources, there might not be a consensus between them.
-That is why it is crucial to find a way to find some sort of consensus between the different HMM sources.
-The initial step is consists in pooling all sequence hits together, and finding the best combination. The best combination uses the same equation from [Intra-HMMs hit processing](https://github.com/PedroMTQ/mantis/wiki/Additional-information#intra-hmms-hit-processing). However, 3 additional variables are added, `Hit consistency`, `HMM reference weight`, and `Metadata quality`.
-`Hit consistency` corresponds to the amount of hits (among all hits) that have metadata consistent with the hits in the current combination of hits. `HMM reference weight` refers to the average weight of all HMM sources in the current combination of hits (the weight can be customized by the user). `Metadata quality` corresponds to the average metadata quality of all the hits in the combination (0.25 for hits without any metadata, 0.5 for hits with only a free-text functional description in their metadata, 0.75 for hits with IDs in their metadata, 1 for hits that contain IDs and free-text functional descriptions in their metadata).
+As previously explained, Mantis can get non-overlapping hits from the same reference. However, since Mantis uses a lot of different references, there might not be a consensus between them.
+That is why it is crucial to find a way to find some sort of consensus between the different references.
+The initial step is consists in pooling all sequence hits together, and finding the best combination. The best combination uses the same equation from [Intra-reference hit processing](https://github.com/PedroMTQ/mantis/wiki/Additional-information#intra-reference-hit-processing). However, 3 additional variables are added, `Hit consistency`, `reference weight`, and `Metadata quality`.
+`Hit consistency` corresponds to the amount of hits (among all hits) that have metadata consistent with the hits in the current combination of hits. `reference weight` refers to the average weight of all references in the current combination of hits (the weight can be customized by the user). `Metadata quality` corresponds to the average metadata quality of all the hits in the combination (0.25 for hits without any metadata, 0.5 for hits with only a free-text functional description in their metadata, 0.75 for hits with IDs in their metadata, 1 for hits that contain IDs and free-text functional descriptions in their metadata).
 
 Metadata consistency is found in two manners:
 - Consensus between identifiers
@@ -104,7 +107,6 @@ If no consistency of IDs is found then the free-text functional description are 
 After selecting the best combination of hits, each hit in the combination is expanded by merging it with other hits with consistent metatata.
 
 **Important** Hit consistency is restricted to hits that have at least 70% residues overlap (can be customized)
-
 
 
 
@@ -130,7 +132,7 @@ Mantis parallelizes its inner sub-tasks via Python’s multiprocessing module. I
 
 ### Splitting sample into chunks
 
-HMMER performance is determined by several factors, one of which is the length of the query sequence, which can be overcome by splitting samples into smaller chunks, allowing parallelization. It’s important to fine-tune the size of the chunks, splitting into very small chunks ensures saturation, but also generates more overhead (due to process spawning and context switching), splitting into bigger chunks generates less overhead but won't ensure saturation.  
+Performance is determined by several factors, one of which is the length of the query sequence, which can be overcome by splitting samples into smaller chunks, allowing parallelization. It’s important to fine-tune the size of the chunks, splitting into very small chunks ensures saturation, but also generates more overhead (due to process spawning and context switching), splitting into bigger chunks generates less overhead but won't ensure saturation.  
 A naive approach but efficient approach to splitting the sample into smaller chunks would be to use a moving window (think of k-mers as an analogy).This means that should a sample with have 3005 query sequences and we are splitting into chunks with 500 sequences, we’d have 6 chunks with 500 sequences and a seventh chunk with 5 sequences; hardly an optimal distribution.  
 A better approach would be to evenly distribute sequences across the chunks as well as load balance by sequence length, thus creating more even chunks. This increased complexity is slower and more hardware consuming though.  
 An elegant middle ground solution is then to only apply load balancing when dealing with small samples, when uneven chunks would more heavily affect time efficiency. On the other hand, when dealing with big samples (more than 200k query sequences - think metagenomic samples), the uneven chunks (now generated through the moving window approach) are unnoticeable in the sheer volume of chunks that have to annotated. Chunk size is dynamically calculated.
@@ -140,7 +142,8 @@ An elegant middle ground solution is then to only apply load balancing when deal
 
 Having a large enough reference dataset is essential for blind protein similarity searches, especially when the purpose is the functional annotation of unknown MAGs. While some sources can be a few hundred MBs, others can be spawn to tens of GBs. This discrepancy would lead to substantially different HMMER runtimes. To overcome this issue, HMMs are split into chunks, allowing large datasets to be searched in parallel instead of iteratively. Since both the chunks and the original file are kept (for posteriority), there is duplication of data.
 
-Sample and HMMs splitting achieve quasi-optimal queue balancing.
+Since Diamond is capable of achieving very fast search speeds, at the moment, Diamond databases are not split into chunks.
+
 
 ### Downsides of multiprocessing
 
@@ -152,6 +155,6 @@ Multiprocessing sounds amazing on paper, and, for specific cases, it can indeed 
 Since these are minor issues, for optimal efficiency, multiprocessing is still widely used within Mantis.
 
 
-#### Using multiple physical nodes?
+### Using multiple physical nodes?
 
 Mantis can't run on multiple physical nodes since multiprocessing requires data to be shared between processes. This can't be achieved with the current implementation, but could potentially be introduced with an MPI implementation.

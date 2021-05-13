@@ -34,6 +34,7 @@ If you have only loose reads, you need to assemble them first; when you have ass
 - **sqlite**, tested with v3.30.1
 - **psutil**, tested with 5.6.7
 - [HMMER](#10-references-and-acknowledgements), tested with v3.2.1
+- **GCC**, for compilation of cython code (most systems should have it by default)
 
 **Mantis can only run on Linux-based systems**  
 
@@ -53,14 +54,14 @@ Custom HMMs can be added in **MANTIS.config** by adding their absolute path or f
         custom_hmm=/path/to/hmm_folder/file.hmm
         custom_hmm=/path/to/hmm_folder/
 
-Alternatively you may add them to the **custom_hmms** folder, for example:
+Alternatively you may add them to the **custom_refs** folder, for example:
 
-        Mantis/hmm/custom_hmms/custom1/custom1.hmm
-        Mantis/hmm/custom_hmms/custom2/custom2.hmm
+        Mantis/hmm/custom_refs/custom1/custom1.hmm
+        Mantis/hmm/custom_refs/custom2/custom2.dmnd
  
-You may also redifine the **custom_hmms** folder path by adding your preferred path to `custom_hmms_folder` in the **MANTIS.config** file, for example:
+You may also redifine the **custom_refs** folder path by adding your preferred path to `custom_refs_folder` in the **MANTIS.config** file, for example:
 
-        custom_hmms_folder=path/to/custom_hmms/
+        custom_refs_folder=path/to/custom_refs/
 
 
 ### Functions
@@ -123,8 +124,8 @@ The first two files can have the same query sequence in several lines (query seq
 * [Additional information](https://github.com/PedroMTQ/mantis/wiki/Additional-information)  
   * [Reference data](https://github.com/PedroMTQ/mantis/wiki/Additional-information#reference-data)  
   * [What is the default e-value?](https://github.com/PedroMTQ/mantis/wiki/Additional-information#what-is-the-e-value-threshold)  
-  * [Intra-HMMs hit processing](https://github.com/PedroMTQ/mantis/wiki/Additional-information#intra-hmms-hit-processing)  
-  * [Inter-HMMs hit processing](https://github.com/PedroMTQ/mantis/wiki/Additional-information#inter-hmms-hit-processing)  
+  * [Intra-reference hit processing](https://github.com/PedroMTQ/mantis/wiki/Additional-information#intra-reference-hit-processing)  
+  * [Inter-reference hit processing](https://github.com/PedroMTQ/mantis/wiki/Additional-information#inter-reference-hit-processing)  
   * [A note on efficiency](https://github.com/PedroMTQ/mantis/wiki/Additional-information#notes-on-efficiency)  
 * [Project structure and architecture](https://github.com/PedroMTQ/mantis/wiki/Project-structure-and-architecture)  
 * [Copyright](https://github.com/PedroMTQ/mantis/wiki/Copyright)  
@@ -143,3 +144,4 @@ This project is available under the [MIT license](https://github.com/PedroMTQ/ma
 >5. Aramaki T., Blanc-Mathieu R., Endo H., Ohkubo K., Kanehisa M., Goto S., Ogata H. KofamKOALA: KEGG ortholog assignment based on profile HMM and adaptive score threshold. Bioinformatics. 2019 Nov 19. pii: btz859. https://doi.org/10.1093/bioinformatics/btz859.
 > 6. Lu S, Wang J, Chitsaz F, Derbyshire MK, Geer RC, Gonzales NR, Gwadz M, Hurwitz DI, Marchler GH, Song JS, Thanki N, Yamashita RA, Yang M, Zhang D, Zheng C, Lanczycki CJ, Marchler-Bauer A. CDD/SPARCLE: the conserved domain database in 2020. Nucleic Acids Res. 2020 Jan 8;48(D1):D265-D268. doi: 10.1093/nar/gkz991. PMID: 31777944; PMCID: PMC6943070.
 > 7. Fast genome-wide functional annotation through orthology assignment by eggNOG-mapper. Jaime Huerta-Cepas, Kristoffer Forslund, Luis Pedro Coelho, Damian Szklarczyk, Lars Juhl Jensen, Christian von Mering and Peer Bork. Mol Biol Evol (2017). [doi:10.1093/molbev/msx148](https://doi.org/10.1093/molbev/msx148)
+> 8. Saier MH, Reddy VS, Moreno-Hagelsieb G, Hendargo KJ, Zhang Y, Iddamsetty V, Lam KJK, Tian N, Russum S, Wang J, Medrano-Soto A. The Transporter Classification Database (TCDB): 2021 update. Nucleic Acids Res. 2021 Jan 8;49(D1):D461-D467. doi: 10.1093/nar/gkaa1004. PMID: 33170213; PMCID: PMC7778945.

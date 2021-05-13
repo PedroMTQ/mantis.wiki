@@ -77,7 +77,7 @@ Optional arguments:  --output_folder / -o
 - **evalue_threshold** see [what is the default e-value?](https://github.com/PedroMTQ/mantis/wiki/Additional-information#what-is-the-e-value-threshold)  
 - **overlap_value** If you would like to allow partial overlap between hits. Default is 0.1, maximum is 0.3.  
 - **minimum_consensus_overlap** If you would like to set your own value for minimum residues overlap during consensus generation. Default is 0.7, 0 to accept any consistent hit, regardless of residues overlap.  
-- **domain_algorithm** If you would like to choose another algorithm for processing hits. Default is `dfs`, please see [Intra-HMMs hit processing](https://github.com/PedroMTQ/mantis/wiki/Additional-information#intra-hmms-hit-processing).
+- **domain_algorithm** If you would like to choose another algorithm for processing hits. Default is `dfs`, please see [Intra-reference hit processing](https://github.com/PedroMTQ/mantis/wiki/Additional-information#intra-reference-hit-processing).
 - **time_limit** If you would like to set a time limit for the dfs algorithm. Default is 60 seconds.  
 - **organism_details** this variable is used for determining which hmms to use during taxonomic specific annotation. It accepts an NCBI ID or an organism name; if a string contains a blank space please include the string within quotes (e.g. "genus species"). Any taxon level can be provided. If none are provided, only the general HMMs are used.   
 - **keep_files** use this option to keep extra output files  
@@ -132,7 +132,7 @@ Optional arguments:  --output_folder / -o
 - **evalue_threshold** see [what is the default e-value?](https://github.com/PedroMTQ/mantis/wiki/Additional-information#what-is-the-e-value-threshold)  
 - **overlap_value** If you would like to allow partial overlap between hits. Default is 0.1, maximum is 0.3.  
 - **minimum_consensus_overlap** If you would like to set your own value for minimum residues overlap during consensus generation. Default is 0.7, 0 to accept any consistent hit, regardless of residues overlap.  
-- **domain_algorithm** If you would like to choose another algorithm for processing hits. Default is `dfs`, please see [Intra-HMMs hit processing](https://github.com/PedroMTQ/mantis/wiki/Additional-information#intra-hmms-hit-processing).
+- **domain_algorithm** If you would like to choose another algorithm for processing hits. Default is `dfs`, please see [Intra-reference hit processing](https://github.com/PedroMTQ/mantis/wiki/Additional-information#intra-reference-hit-processing).
 - **time_limit** If you would like to set a time limit for the dfs algorithm. Default is 60 seconds.  
 - **organism_details** this variable is used for determining which hmms to use during taxonomic specific annotation. It accepts an NCBI ID or an organism name; if a string contains a blank space please include the string within quotes (e.g. "genus species"). Any taxon level can be provided. If none are provided, only the general HMMs are used.   
 - **keep_files** use this option to keep extra output files  
@@ -169,3 +169,9 @@ Mantis also accepts directory paths or compressed files (`.gz`,`.zip`,`.tar.gz`)
 ## Annotating metagenomes
 
 Mantis scales well with Metagenomes, since it automatically splits fasta files into evenly sized chunks, ensuring parallelization without the potential idle time you'd get due to iterating over sample sequences or the differently sized HMM profiles references.
+
+
+## Homology search tools
+
+Mantis supports the use of HMMs using HMMER and BLAST-like homology search using Diamond. 
+

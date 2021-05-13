@@ -3,8 +3,8 @@ This should be of no concern to the end user but this project is divided into se
 
 - `Images` contains images used in this repository
 - `slurm_jobs` contains the execution examples for running Mantis with SLURM
-- `hmm` contains some folders with hmm related metadata. It also contains the `custom_hmms` folder
-  * `custom_hmms` is an empty folder where the user can store their own HMM profiles (1 folder per data source, custom hmm should be merged together and pressed with `hmmpress`)
+- `hmm` contains some folders with hmm related metadata. It also contains the `custom_refs` folder
+  * `custom_refs` is an empty folder where the user can store their own HMM profiles (1 folder per data source, custom hmm should be merged together and pressed with `hmmpress`)
 - `tests` contains sample files when running `run_test`
 - `source` contains the all of MANTIS' code
     * `cython_src` contains the Cython code responsible for compiling the hit extraction algorithm. Cython was used to increase efficiency.

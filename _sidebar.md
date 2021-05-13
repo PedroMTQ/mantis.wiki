@@ -6,7 +6,7 @@
   * [Conda environment][conda_env]
   * [Restricting eggNOG HMMs download][nogtax]
   * [Setting your own paths][setting_paths]
-  * [Custom HMMs][custom_hmms]
+  * [Custom References][custom_refs]
   * [Setting HMMs weight][hmms_weight]
 * [Functionalities][functions]
   * [Setup databases][setup_databases]
@@ -19,8 +19,8 @@
 * [Additional information][additional_info]
   * [Reference data][reference_data]
   * [What is the default e-value?][e_value]  
-  * [Intra-HMMs hit processing][intra_hmm]
-  * [Inter-HMMs hit processing][inter_hmm]
+  * [Intra-reference hit processing][intra_reference]
+  * [Inter-reference hit processing][inter_reference]
   * [A note on efficiency][efficiency]
   * [Project structure][project_structure]
 * [Copyright][copyright]
@@ -32,7 +32,7 @@
 [conda_env]: https://github.com/PedroMTQ/mantis/wiki/Configuration#conda-environment  
 [nogtax]: https://github.com/PedroMTQ/mantis/wiki/Configuration#restricting-eggnog-hmms-download  
 [setting_paths]: https://github.com/PedroMTQ/mantis/wiki/Configuration#setting-your-own-paths  
-[custom_hmms]: https://github.com/PedroMTQ/mantis/wiki/Configuration#custom-hmms  
+[custom_refs]: https://github.com/PedroMTQ/mantis/wiki/Configuration#custom-refs  
 [hmms_weight]: https://github.com/PedroMTQ/mantis/wiki/Configuration#setting-hmms-weight  
 [functions]: https://github.com/PedroMTQ/mantis/wiki/Functionalities  
 [setup_databases]: https://github.com/PedroMTQ/mantis/wiki/Functionalities#setup-databases  
@@ -45,8 +45,8 @@
 [additional_info]: https://github.com/PedroMTQ/mantis/wiki/Additional-information  
 [reference_data]: https://github.com/PedroMTQ/mantis/wiki/Additional-information#reference-data  
 [e_value]: https://github.com/PedroMTQ/mantis/wiki/Additional-information#what-is-the-e-value-threshold  
-[intra_hmm]: https://github.com/PedroMTQ/mantis/wiki/Additional-information#intra-hmms-hit-processing  
-[inter_hmm]: https://github.com/PedroMTQ/mantis/wiki/Additional-information#inter-hmms-hit-processing  
+[intra_reference]: https://github.com/PedroMTQ/mantis/wiki/Additional-information#intra-reference-hit-processing  
+[inter_reference]: https://github.com/PedroMTQ/mantis/wiki/Additional-information#inter-reference-hit-processing  
 [efficiency]: https://github.com/PedroMTQ/mantis/wiki/Additional-information#notes-on-efficiency  
 [project_structure]: https://github.com/PedroMTQ/mantis/wiki/Project-structure-and-architecture  
 [copyright]: https://github.com/PedroMTQ/mantis/wiki/Copyright  
