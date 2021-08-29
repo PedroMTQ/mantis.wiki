@@ -22,6 +22,7 @@ If you have only loose reads, you need to assemble them first; when you have ass
 # Citation
 If you use Mantis, please make sure you cite the respective paper https://doi.org/10.1093/gigascience/giab042
 
+
 # Workflow overview
 
 ![overview_small](./Images/overview_small.png)
@@ -134,7 +135,7 @@ The first two files can have the same query sequence in several lines (query seq
 * [Copyright](https://github.com/PedroMTQ/mantis/wiki/Copyright)  
 
 
-# Copyright
+# License and copyright
 
 This project is available under the [MIT license](https://github.com/PedroMTQ/mantis/wiki/Copyright).
 

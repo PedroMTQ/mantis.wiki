@@ -47,10 +47,19 @@ Mantis can also generate a KEGG modules completeness matrix (add `-km` when runn
 
 | Module  | Sample1 | Sample2 | 
 | :-------------: | :-------------: | :-------------:|
-| M001  | 0.5 | 0.3 | 
-| M002  | 0.2 | 0.01 | 
+| M01  | 0.5 | 0.3 | 
+| M02  | 0.2 | 0.01 | 
 | ...  | ...| ... | 
-| M00N  | 0.6 | 0.8 | 
+| M0N  | 0.6 | 0.8 | 
+
+In verbose mode (i.e. `--verbose_kegg_matrix / -vkm`) additional information is provided:
+
+| Module  | Sample1 | Missing KOs Sample1 |  Sample2 | Missing KOs Sample2 | 
+| :-------------: | :-------------: | :-------------:|:-------------: | :-------------:|
+| M01 module_description | 0.5 | KO1,...KON | 0.5 | KO1,...KON | 
+| M02 module_description | 0.2 | KO1,...KON | 0.2 | KO1,...KON | 
+| ...  | ...| ... | ...| ... | 
+| M0N module_description | 0.6 | KO1,...KON |0.6 | KO1,...KON | 
 
 ### Intermediate files
 

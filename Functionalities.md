@@ -63,6 +63,7 @@ Optional arguments:  --output_folder / -o
                      --no_unifunc / -nuf
                      --no_consensus_expansion / -nce
                      --kegg_matrix / -km
+                     --verbose_kegg_matrix / -vkm
                      --default_workers / -dw
                      --chunk_size / -cs
                      --hmmer_threads / -ht
@@ -85,6 +86,7 @@ Optional arguments:  --output_folder / -o
 - **no_unifunc** use this option to not use UniFunc for similarity analysis of functional descriptions during consensus generation
 - **no_consensus_expansion** use this option to skip expansion of hits during consensus generation. A `consensus_output.tsv` file is still generated, however hits are not expanded based on their functional similarity to other hits (e.g. if two hits for the same residues point towards the same function, since we skip hit expansion, only one of those is kept, otherwise hits both would be kept)  
 - **kegg_matrix** use this option to generate a KEGG module completeness matrix, please see [KEGG module completeness](https://github.com/PedroMTQ/mantis/wiki/output#kegg-module-completeness)
+- **verbose_kegg_matrix** use this option to generate the KEGG module completeness matrix in verbose mode, please see [KEGG module completeness](https://github.com/PedroMTQ/mantis/wiki/output#kegg-module-completeness)
 - **default_workers** use this to set the number of virtual workers used by Mantis. This is different from the physical <cores>. Default number of workers corresponds to the number of physical cores.
 - **chunk_size** use this to set the size of the chunks that your sample files will be divided in. 1000 sequences per chunk by default.  
 - **hmmer_threads** use this to set the number of threads used by HMMER. 1 by default.
@@ -118,6 +120,7 @@ Optional arguments:  --output_folder / -o
                      --no_unifunc / -nuf
                      --no_consensus_expansion / -nce
                      --kegg_matrix / -km
+                     --verbose_kegg_matrix / -vkm
                      --default_workers / -dw
                      --chunk_size / -cs
                      --hmmer_threads / -ht
@@ -140,6 +143,7 @@ Optional arguments:  --output_folder / -o
 - **no_unifunc** use this option to not use UniFunc for similarity analysis of functional descriptions during consensus generation
 - **no_consensus_expansion** use this option to skip expansion of hits during consensus generation. A `consensus_output.tsv` file is still generated, however hits are not expanded based on their functional similarity to other hits (e.g. if two hits for the same residues point towards the same function, since we skip hit expansion, only one of those is kept, otherwise hits both would be kept)  
 - **kegg_matrix** use this option to generate a KEGG module completeness matrix, please see [KEGG module completeness](https://github.com/PedroMTQ/mantis/wiki/output#kegg-module-completeness)
+- **verbose_kegg_matrix** use this option to generate the KEGG module completeness matrix in verbose mode, please see [KEGG module completeness](https://github.com/PedroMTQ/mantis/wiki/output#kegg-module-completeness)
 - **default_workers** use this to set the number of virtual workers used by Mantis. This is different from the physical <cores>. Default number of workers corresponds to the number of physical cores.
 - **chunk_size** use this to set the size of the chunks that your sample files will be divided in. 1000 sequences per chunk by default.  
 - **hmmer_threads** use this to set the number of threads used by HMMER. 1 by default.
