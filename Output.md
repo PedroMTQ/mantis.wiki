@@ -54,12 +54,34 @@ Mantis can also generate a KEGG modules completeness matrix (add `-km` when runn
 
 In verbose mode (i.e. `--verbose_kegg_matrix / -vkm`) additional information is provided:
 
-| Module  | Sample1 | Missing KOs Sample1 |  Sample2 | Missing KOs Sample2 | 
-| :-------------: | :-------------: | :-------------:|:-------------: | :-------------:|
-| M01 module_description | 0.5 | KO1,...KON | 0.5 | KO1,...KON | 
-| M02 module_description | 0.2 | KO1,...KON | 0.2 | KO1,...KON | 
-| ...  | ...| ... | ...| ... | 
-| M0N module_description | 0.6 | KO1,...KON |0.6 | KO1,...KON | 
+| Module  | Sample1 | KOs Sample1 | Missing KOs Sample1 |  Sample2 | KOs Sample2 | Missing KOs Sample2 | 
+| :-------------: | :-------------: |:-------------: | :-------------:|:-------------: | :-------------:|:-------------:|
+| M01 module_description | 0.5 | KO1,...KON | KO1,...KON | 0.5 | KO1,...KON | KO1,...KON | 
+| M02 module_description | 0.2 | KO1,...KON | KO1,...KON | 0.2 | KO1,...KON |  KO1,...KON | 
+| ...  | ...| ... | ...| ... | ... | ... | 
+| M0N module_description | 0.6 | KO1,...KON | KO1,...KON |0.6 | KO1,...KON |  KO1,...KON | 
+
+### Uploading results to KEGG mapper
+
+If you would like to upload these results to KEGG mapper you can simply use the code below:
+```
+def get_sample_kos(annotation_file):
+    res = set()
+    sample_name = annotation_file.split(SPLITTER)[-2]
+    with open(annotation_file) as file:
+        line = file.readline()
+        while line:
+            line = line.strip('\n')
+            line = line.split('\t')
+            kegg_kos = [i.replace('kegg_ko:', '') for i in line if 'kegg_ko:' in i]
+            res.update(kegg_kos)
+            line = file.readline()
+    print(sample)
+    print(res)
+```
+
+This will give you a set of all the KOs within your sample, which you can then upload to KEGG mapper.
+
 
 ### Intermediate files
 
