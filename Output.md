@@ -63,24 +63,16 @@ In verbose mode (i.e. `--verbose_kegg_matrix / -vkm`) additional information is 
 
 ### Uploading results to KEGG mapper
 
-If you would like to upload these results to KEGG mapper you can simply use the code below:
-```
-def get_sample_kos(annotation_file):
-    res = set()
-    sample_name = annotation_file.split(SPLITTER)[-2]
-    with open(annotation_file) as file:
-        line = file.readline()
-        while line:
-            line = line.strip('\n')
-            line = line.split('\t')
-            kegg_kos = [i.replace('kegg_ko:', '') for i in line if 'kegg_ko:' in i]
-            res.update(kegg_kos)
-            line = file.readline()
-    print(sample)
-    print(res)
-```
+When you using either `-km` or `-vkm` Mantis will also output the kos per sample, which you can then upload to KEGG mapper for visualization purposes. The output file will be named `sample_kos.tsv` and will be formatted in the following manner:
 
-This will give you a set of all the KOs within your sample, which you can then upload to KEGG mapper.
+| Sample  | KOs | 
+| :-------------: | :-------------:|
+| S1  | KOs | 
+| S2  | KOs | 
+| ...  | ...| 
+| SN  | KOs | 
+
+
 
 
 ### Intermediate files
