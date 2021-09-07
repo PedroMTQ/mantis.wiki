@@ -120,14 +120,14 @@ When using a list of sequences as a reference please use Diamond to generate a `
 Most metadata is formatted differently, therefore, for custom references this tool requires the metadata to be formatted in a specific manner, otherwise only the hmm/sequence name will be extracted as "metadata".
 To see an example please go to `hmm/custom_refs/` where you will find two files `custom.hmm` and `custom.tsv`.  
 In the `custom.tsv` you can see how the metadata should be formatted.
-In the first column there should be the HMM/sequence name, in the columns that come after any kind of metadata can be added. To specify the type of metadata simply add the type to the headers of the `.tsv` file. Columns without any headers will be assumed to be a free-text description. Some identifiers will still be searched for in this free text (EC, KO, TCDB, DUF, GO, and COG).
+In the first column there should be the HMM/sequence name, in the columns that come after any kind of metadata can be added. To specify the type of metadata simply add the type before the actual annotation, .e.g., `enzyme_ec:1.1.1.1`. 
 For the custom metadata to be recognized please place the custom metadata in the same folder as the custom reference file and use the same name but with a `.tsv` extension, for example: `path/to/custom_ref/custom123.hmm` and `path/to/custom_ref/custom123.tsv`.  
 The metadata tsv files should have the following format:
 
-| Reference  | enzyme_ec | kegg_ko | description |
+|   |  |  |  |
 | :-------------: | :-------------: | :-------------: | :-------------: |
-| HMM_1  | 2.1.15.64  |  | this is a description  |
-| HMM_1  | 3.2.9.13  | KO0002  | this is a description  |
+| HMM_1  | enzyme_ec:2.1.15.64  |  | description:this is a description  |
+| HMM_1  | enzyme_ec:3.2.9.13  | kegg_ko:KO0002  | description:this is a description  |
 
 
 Currently Mantis uses all these ID types:
@@ -151,7 +151,7 @@ Please make sure you use the same format when adding your custom metadata tsv. O
 When generating the consensus, some references can be given more weight, this is important because some  are more specific than others.
 To configure the weight of a reference simply change the MANTIS.config file:  
 - example: **nog**_hmm_folder should be `nog_weight=X` where X is the weight of the HMM (0-1)  
-- example: custom_hmm=path/to/**customHMM**.hmm should be `customref_weight=X` where X is the weight of the HMM (0-1)
+- example: custom_ref=path/to/**customHMM**.hmm should be `customref_weight=X` where X is the weight of the HMM (0-1)
 
 In essence make sure the  names of the weights correspond to the path of the references.  
 Default weight is **0.7**.
