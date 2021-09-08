@@ -76,7 +76,6 @@ nog_hmm_folder=/path/to/nog/
 ncbi_hmm_folder=/path/to/ncbi/  
 pfam_hmm_folder=/path/to/pfam/  
 kofam_hmm_folder=/path/to/kofam/  
-tigrfam_hmm_folder=/path/to/tigrfam/  
 tcdb_seq_folder=/path/to/tcdb/  
 ````
 If you don't move any of these folders, don't worry about configuring this.  
@@ -139,7 +138,6 @@ Currently Mantis uses all these ID types:
 - go
 - cog
 - pfam
-- tigrfam
 - tcdb
 - enzyme_ec
 
