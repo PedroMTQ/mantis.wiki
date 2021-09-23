@@ -179,3 +179,11 @@ Mantis scales well with Metagenomes, since it automatically splits fasta files i
 
 Mantis supports the use of HMMs using HMMER and BLAST-like homology search using Diamond. 
 
+## Other variables
+
+There's a few other parameters you can adjust when running Mantis. I strongly advise against changing them:
+
+- `best_combo_formula`/`bcf` - formula used for calculating best combination of hits (DFS). This has been benchmarked and the default is the current best.
+- `sorting_type`/`st` -  to sort by `bitscore` or `evalue` used for calculating best combination of hits (DFS). This has been benchmarked and the default is the current best.
+- `skip_managed_memory`/`sm` -  to skip Mantis management of RAM. Mantis exits gracefully if the maximum RAM is reached by its main process and children processes (e.g., hmmsearch).
+- `force_evalue`/`fe` -  to force e-value to be static. E-value should be scaled to sample/chunk size to avoid introduction of false positives. If you enable this the e-value will not be scaled.
