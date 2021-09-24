@@ -38,7 +38,7 @@ To customize your installation (setting installation paths or removing certain H
 
 
 # Configuration
-The **MANTIS.config** allows the user to edit and add custom HMMs. An example config file is included, please use the same syntax, otherwise configuration won't be taken into account.
+The **MANTIS.config** allows the user to edit and add custom references. An example config file is included, please use the same syntax, otherwise configuration won't be taken into account.
 
 Mantis comes with a MANTIS.config file which serves as the default to all the users in the system. You can configure your own MANTIS.config file by copying this file and editing it as you wish. Afterwards you can just add `-mc <path/to/edited_MANTIS.config>`.
 
@@ -71,24 +71,24 @@ This will not affect the NPFM TSHMMs download.
 After running `setup_databases` you may wish to move data around, if so, make sure you change all these paths:
 ````
 ncbi_resources_folder=/path/to/mantis/Resources/NCBI/  
-default_ref_folder=/path/to/mantis/hmm/  
-nog_hmm_folder=/path/to/nog/  
-ncbi_hmm_folder=/path/to/ncbi/  
-pfam_hmm_folder=/path/to/pfam/  
-kofam_hmm_folder=/path/to/kofam/  
-tcdb_seq_folder=/path/to/tcdb/  
+default_ref_folder=/path/to/mantis/ref/  
+nog_ref_folder=/path/to/nog/  
+ncbi_ref_folder=/path/to/ncbi/  
+pfam_ref_folder=/path/to/pfam/  
+kofam_ref_folder=/path/to/kofam/  
+tcdb_ref_folder=/path/to/tcdb/  
 ````
 If you don't move any of these folders, don't worry about configuring this.  
-If you don't want all the hmm files to be used, you can change the path to 'NA', for example: `nog_hmm_folder=NA`
+If you don't want all the reference files to be used, you can change the path to 'NA', for example: `nog_ref_folder=NA`
 
-**Important**: All of the default hmms belong to their respective authors, I haven't compiled any of this data, I'm merely distributing it in a more automated manner! Make sure you cite them when using this tool/their data.
+**Important**: All of the default references belong to their respective authors, I haven't compiled any of this data, I'm merely distributing it in a more automated manner! Make sure you cite them when using this tool/their data.
 
 
 ## Custom references
 Custom references can be added in **MANTIS.config** by adding their absolute path or folder path, for example:
 
-        custom_ref=path/to/hmm/custom1.hmm
-        custom_ref=path/to/hmm/custom2.dmnd
+        custom_ref=path/to/ref/custom1.hmm
+        custom_ref=path/to/ref/custom2.dmnd
 
 Alternatively you may add them to the **custom_refs** folder, for example:
 
@@ -117,7 +117,7 @@ When using a list of sequences as a reference please use Diamond to generate a `
 
 
 Most metadata is formatted differently, therefore, for custom references this tool requires the metadata to be formatted in a specific manner, otherwise only the hmm/sequence name will be extracted as "metadata".
-To see an example please go to `hmm/custom_refs/` where you will find two files `custom.hmm` and `custom.tsv`.  
+To see an example please go to `References/custom_refs/` where you will find two files `custom.hmm` and `custom.tsv`.  
 In the `custom.tsv` you can see how the metadata should be formatted.
 In the first column there should be the HMM/sequence name, in the columns that come after any kind of metadata can be added. To specify the type of metadata simply add the type before the actual annotation, .e.g., `enzyme_ec:1.1.1.1`. 
 For the custom metadata to be recognized please place the custom metadata in the same folder as the custom reference file and use the same name but with a `.tsv` extension, for example: `path/to/custom_ref/custom123.hmm` and `path/to/custom_ref/custom123.tsv`.  
@@ -148,7 +148,7 @@ Please make sure you use the same format when adding your custom metadata tsv. O
 
 When generating the consensus, some references can be given more weight, this is important because some  are more specific than others.
 To configure the weight of a reference simply change the MANTIS.config file:  
-- example: **nog**_hmm_folder should be `nog_weight=X` where X is the weight of the HMM (0-1)  
+- example: **nog**_ref_folder should be `nog_weight=X` where X is the weight of the HMM (0-1)  
 - example: custom_ref=path/to/**customHMM**.hmm should be `customref_weight=X` where X is the weight of the HMM (0-1)
 
 In essence make sure the  names of the weights correspond to the path of the references.  

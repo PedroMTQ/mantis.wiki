@@ -2,9 +2,8 @@
 This should be of no concern to the end user but this project is divided into several folders and `.py` files:  
 
 - `Images` contains images used in this repository
-- `slurm_jobs` contains the execution examples for running Mantis with SLURM
-- `hmm` contains some folders with hmm related metadata. It also contains the `custom_refs` folder
-  * `custom_refs` is an empty folder where the user can store their own HMM profiles (1 folder per data source, custom hmm should be merged together and pressed with `hmmpress`)
+- `References` contains references folders and related metadata. It also contains the `custom_refs` folder
+  * `custom_refs` is an empty folder where the user can store their own reference profiles (1 folder per data source, custom hmm should be merged together and pressed with `hmmpress`)
 - `tests` contains sample files when running `run_test`
 - `source` contains the all of MANTIS' code
     * `cython_src` contains the Cython code responsible for compiling the hit extraction algorithm. Cython was used to increase efficiency.
@@ -14,8 +13,8 @@ This should be of no concern to the end user but this project is divided into se
     * `MANTIS_MP.py` contains all the code responsible for multiprocessing
     * `MANTIS_Assembler.py`  has all the methods for setting up paths.
     * `MANTIS_DB.py`  has all the methods for setting up the databases.
-    * `MANTIS_Metadata.py` handles the interpretation of the generated annotations. Most HMMs need to be linked to their respective metadata in order to extract usable information.
-    * `MANTIS_Processor.py` handles the processing of HMMER's output. It contains the algorithms for finding the best query hits.
+    * `MANTIS_Metadata.py` handles the interpretation of the generated annotations. Most references need to be linked to their respective metadata in order to extract usable information.
+    * `MANTIS_Processor.py` handles the processing of HMMER's or Diamond's output. It contains the algorithms for finding the best query hits.
     * `MANTIS_Consensus.py` handles the generation of query sequences consensus. It inherists from `MANTIS_NLP.py`. It contains the algorithms for finding the best query hits.
     * `MANTIS_NLP.py` wrapper for UniFunc, a tool for similarity analysis of functional descriptions.
     * `Exceptions.py` contains several custom exceptions

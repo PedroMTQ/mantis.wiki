@@ -1,8 +1,8 @@
 # Additional information
 
 ## Reference data
-Mantis uses several default data sources, to stop using these data sources add `NA` to the default hmm path you'd like to stop using, for example: `nog_hmm_folder=NA`  
-The default hmm data sources are:   
+Mantis uses several default data sources, to stop using these data sources add `NA` to the default path you'd like to stop using, for example: `nog_ref_folder=NA`  
+The default reference data sources are:   
 - Pfam
 - KOfam
 - eggNOG

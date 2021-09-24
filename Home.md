@@ -104,9 +104,9 @@ python mantis/ run_mantis -t target.tsv -o output_folder -et evalue_threshold -o
 There are 3 output files:
  - `output_annotation.tsv`, which has all hits and their coordinates and e-values;
  - `integrated_annotation.tsv` which has all hits, their coordinates and e-value, as well as the respective hit metadata;
-- `consensus_annotation.tsv` which has all hits and their respective metadata from the best hmm sources consensus.  
+- `consensus_annotation.tsv` which has all hits and their respective metadata from the best reference sources consensus.  
 
-The first two files can have the same query sequence in several lines (query sequence/hmm source) while the `consensus_annotation.tsv` will only have one line per query sequence (consensus/query).
+The first two files can have the same query sequence in several lines (query sequence/reference source) while the `consensus_annotation.tsv` will only have one line per query sequence (consensus/query).
 
 # Further details
 
