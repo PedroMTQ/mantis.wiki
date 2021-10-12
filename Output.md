@@ -42,6 +42,16 @@ The consensus is not a mere agglomerate of all the matches found across the diff
 
 ## Other outputs
 
+### GFF format
+
+Mantis can output both `integrated_annotation.tsv` and `consensus_annotation.tsv` by adding `-gff` when running Mantis.
+
+The GFF file will contain the sequence ID, the coordinates of the match, the e-value and respective attributes (as per the usual gff format). The attributes section is somewhat more specific to Mantis, here we include `Name` and `Target` which represent the hit with the reference file. 
+The `Note` section includes which reference file the match represents as well as the length of the reference sequence/HMM (`ref_len`). This section will also include any fuctional descriptions associated with the reference hit.
+Lastly, we also include the identifiers of the reference hit in `Dbxref` and `Ontology_term`.
+
+
+
 ### KEGG module completeness
 Mantis can also generate a KEGG modules completeness matrix (add `-km` when running Mantis):
 
