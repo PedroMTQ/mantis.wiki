@@ -100,6 +100,10 @@ You may also redifine the **custom_refs** folder path by adding your preferred p
         custom_refs_folder=path/to/custom_refs/
 
 
+I have also compiled other reference datasets you may use with Mantis. These might not be suitable for all use-cases and so they are not included as default references. To access them please go to this [url](https://github.com/PedroMTQ/refdb_generator) and follow the instructions on how to generate them.
+These are formatted to be directly plugged in with Mantis. You may of course create your own, please feel free to use the provided code to create your own references.
+
+
 ### Adding custom HMMs
 
 If custom HMMs are divided 1 hmm/hmm file make sure you merge them together using the `merge_hmm_folder` function.    
