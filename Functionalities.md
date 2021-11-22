@@ -80,7 +80,7 @@ Optional arguments:  --output_folder / -o
 - **minimum_consensus_overlap** If you would like to set your own value for minimum residues overlap during consensus generation. Default is 0.7, 0 to accept any consistent hit, regardless of residues overlap.  
 - **domain_algorithm** If you would like to choose another algorithm for processing hits. Default is `dfs`, please see [Intra-reference hit processing](https://github.com/PedroMTQ/mantis/wiki/Additional-information#intra-reference-hit-processing).
 - **time_limit** If you would like to set a time limit for the dfs algorithm. Default is 60 seconds.  
-- **organism_details** this variable is used for determining which references to use during taxonomic specific annotation. It accepts an NCBI ID or an organism name; if a string contains a blank space please include the string within quotes (e.g. "genus species"). Any taxon level can be provided. If none are provided, only the general HMMs are used.   
+- **organism_details** this variable is used for determining which references to use during taxonomic specific annotation. It accepts an NCBI ID, organism name or GTDB lineage; if a string contains a blank space please include the string within quotes (e.g. "genus species"). Any taxon level can be provided. If none are provided, only the general HMMs are used.   
 - **keep_files** use this option to keep extra output files  
 - **skip_consensus** use this option to skip the generation of the `consensus_output.tsv` file  
 - **no_unifunc** use this option to not use UniFunc for similarity analysis of functional descriptions during consensus generation
@@ -137,7 +137,7 @@ Optional arguments:  --output_folder / -o
 - **minimum_consensus_overlap** If you would like to set your own value for minimum residues overlap during consensus generation. Default is 0.7, 0 to accept any consistent hit, regardless of residues overlap.  
 - **domain_algorithm** If you would like to choose another algorithm for processing hits. Default is `dfs`, please see [Intra-reference hit processing](https://github.com/PedroMTQ/mantis/wiki/Additional-information#intra-reference-hit-processing).
 - **time_limit** If you would like to set a time limit for the dfs algorithm. Default is 60 seconds.  
-- **organism_details** this variable is used for determining which hmms to use during taxonomic specific annotation. It accepts an NCBI ID or an organism name; if a string contains a blank space please include the string within quotes (e.g. "genus species"). Any taxon level can be provided. If none are provided, only the general HMMs are used.   
+- **organism_details** this variable is used for determining which references to use during taxonomic specific annotation. It accepts an NCBI ID, organism name or GTDB lineage; if a string contains a blank space please include the string within quotes (e.g. "genus species"). Any taxon level can be provided. If none are provided, only the general HMMs are used.   
 - **keep_files** use this option to keep extra output files  
 - **skip_consensus** use this option to skip the generation of the `consensus_output.tsv` file  
 - **no_unifunc** use this option to not use UniFunc for similarity analysis of functional descriptions during consensus generation
