@@ -83,10 +83,12 @@ python  mantis/  setup_databases
 ````
 python  mantis/  check_installation
 ````
-**4. Merge HMM folder**  
+
+**3. Check SQL metadata file**  
 ````
-python  mantis/  merge_hmm_folder -t target
+python  mantis/  check_sql
 ````
+
 **5. Annotate one sample**  
 ````
 python mantis/ run_mantis -t target.faa -o output_folder-od organism_details -et evalue_threshold -ov overlap_value -mc custom_MANTIS.config    
@@ -101,12 +103,13 @@ python mantis/ run_mantis -t target.tsv -o output_folder -et evalue_threshold -o
 
 ### Output files  
 
-There are 3 output files:
+There are 3 main output files:
  - `output_annotation.tsv`, which has all hits and their coordinates and e-values;
  - `integrated_annotation.tsv` which has all hits, their coordinates and e-value, as well as the respective hit metadata;
 - `consensus_annotation.tsv` which has all hits and their respective metadata from the best reference sources consensus.  
 
 The first two files can have the same query sequence in several lines (query sequence/reference source) while the `consensus_annotation.tsv` will only have one line per query sequence (consensus/query).
+GFF formatted output files can also be generated, as well as KEGG modules completeness tsv. Please see the [Output](https://github.com/PedroMTQ/mantis/wiki/output) page for information on the additional output files.
 
 # Further details
 

@@ -15,7 +15,12 @@ This tool requires a **Conda** environment with the following packages:
 A conda environment is available - `mantis_env.yml`.  
 
 ## How much space do we need?
-The lineage annotation with eggNOG requires a lot of space since eggNOG's HMM database is quite extensive. For the taxonomy you will need around 1.5 terabytes. The rest of the HMMs only take up around 27 gibabytes. To check default datasets see [Reference data](https://github.com/PedroMTQ/mantis/wiki/Additional-information#reference-data)  
+
+Space requirements depend on the eggNOG database used. A diamond database (similar to eggNOG-mapper diamond database) has been recently added which reduces space requirements by a lot. This database is also lineage specific.
+If you would like to use the legacy eggNOG HMM database just set the config line `nog_ref` to `hmm` instead of `dmnd` in the MANTIS.config file:
+```nog_ref=hmm # dmnd or hmm```
+
+The lineage annotation with eggNOG HMMs requires a lot of space since eggNOG's HMM database is quite extensive. For the taxonomy you will need around 1.5 terabytes. The rest of the HMMs only take up around 27 gibabytes. To check default datasets see [Reference data](https://github.com/PedroMTQ/mantis/wiki/Additional-information#reference-data)  
 You don't need to use all of this data though!
 
 
@@ -58,7 +63,7 @@ envs_dirs:
 
 ## Restricting eggNOG HMMs download
 
-Downloading the whole eggNOG compendium of HMMs may not be beyond your usage scope, e.g., you are only annotating a few seelect taxon. Therefore you have the option of selecting only the eggNOG HMMs you want to download. 
+Downloading the whole eggNOG compendium of HMMs may not be beyond your usage scope, e.g., you are only annotating a few select taxon. Therefore you have the option of selecting only the eggNOG HMMs you want to download. 
  To do so, insert a list of IDs  or organism names in the `MANTIS.config` file line `nog_tax=`. If an organism name is introduced, an automatic web search retrieves the respective NCBI ID. A lineage for each NCBI ID is then generated and all the required TSHMMs are downloaded. The line `nog_tax` is commented by default.
 
 Please keep in mind that this will also restrict the general eggNOG HMM. When downloading the full eggNOG compendium, the general eggNOG HMM will contain all non-redundant HMMs from 2157 (Archaea), 2 (Bacteria), 2759 (Eukaryota), 10239 (Viruses), 28384 (Others), and 12908 (Unclassified). However, when restricting the taxon with `nog_tax`, the general HMM will only contain the top-level HMMs from the selected taxa. For example, if using `nog_tax=562`, the general eggNOG HMM will only contain the HMMs from taxon `2` since the taxonomic lineage of the NCBI taxon `562` corresponds to `2 - 1224 - 1236 - 91347 - 543 - 561 - 562`.
@@ -106,7 +111,7 @@ These are formatted to be directly plugged in with Mantis. You may of course cre
 
 ### Adding custom HMMs
 
-If custom HMMs are divided 1 hmm/hmm file make sure you merge them together using the `merge_hmm_folder` function.    
+If custom HMMs are divided 1 hmm/hmm file make sure you merge them together.
 If HMMs from the same source are not merged, hits processing won't take into account potential hmm hits overlaps.  
 Remember to use HMMER's **hmmpress** on the custom hmms!
 
@@ -161,4 +166,4 @@ Default weight is **0.7**.
 
 ## Updating reference data
 
-Reference data can be updated by simply deleteing the old reference data folders (e.g., KOfam) and running `setup_databases`, Mantis will then download the most recent data from the respective source.
+Reference data can be updated by simply deleting the old reference data folders (e.g., KOfam) and running `setup_databases`, Mantis will then download the most recent data from the respective source.

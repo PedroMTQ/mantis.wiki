@@ -30,20 +30,18 @@ python  mantis/  check_installation
 ````
 This method will check the paths from the **MANTIS.config** and check the installed custom references.
 
+
+## Check SQL databases:
+````
+python  mantis/  check_sql
+````
+This method will check the integrity of the metadata SQL databases for each of the reference databases.
+
 ## Test run:
 ````
 python  mantis/  run_test
 ````
 This method will annotate a test sample with test HMMs.
-
-## Merge HMM folder:
-````
-python  mantis/  merge_hmm_folder -t target
-
-Mandatory arguments: --target / -t
-````
-
-This method will concatenate all the **.hmms** files in a specified target folder **target**. This is useful when you have downloaded a lot of different HMM profiles from the same data source and they are all split into one HMM/file . This can not only cause issues in storage (due to limits in number of files) but it also reduces efficiency with HMMER due to the lack of proper HMM indexation.
 
 ## Annotate one sample:
 ````
