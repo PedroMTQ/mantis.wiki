@@ -47,7 +47,7 @@ This method will annotate a test sample with test HMMs.
 ````
 python mantis/ run_mantis -t target.faa -o output_folder -od organism_details
 
-Mandatory arguments: --target / -t
+Mandatory arguments: --input / -i
 Optional arguments:  --output_folder / -o
                      --mantis_config / -mc
                      --evalue_threshold / -et
@@ -104,7 +104,7 @@ python mantis run_mantis -t mantis/tests/test_sample.faa -od "Escherichia coli"
 ````
 python mantis/ run_mantis -t target.tsv -o output_folder
 
-Mandatory arguments: --target / -t
+Mandatory arguments: --input / -i
 Optional arguments:  --output_folder / -o
                      --mantis_config / -mc
                      --evalue_threshold / -et
