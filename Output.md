@@ -72,10 +72,10 @@ While the included metadata is quite extensive, it might be it doesn't contain t
 
 ### GFF format
 
-Mantis can output both `integrated_annotation.tsv` and `consensus_annotation.tsv` by adding `-gff` when running Mantis.
+Mantis can output both `integrated_annotation.tsv` and `consensus_annotation.tsv` by adding `-gff` when running Mantis. Please keep in mind this is not the usual contig-centric GFF format, instead it is sequence-centric.
 
 The GFF file will contain the sequence ID, the coordinates of the match, the e-value and respective attributes (as per the usual gff format). The attributes section is somewhat more specific to Mantis, here we include `Name` and `Target` which represent the hit with the reference file. 
-The `Note` section includes which reference file the match represents as well as the length of the reference sequence/HMM (`ref_len`). This section will also include any fuctional descriptions associated with the reference hit.
+The `Note` section includes which reference file the match represents as well as the length of the reference sequence/HMM (`ref_len`). This section will also include any functional descriptions associated with the reference hit.
 Lastly, we also include the identifiers of the reference hit in `Dbxref` and `Ontology_term`.
 
 

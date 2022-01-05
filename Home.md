@@ -39,8 +39,10 @@ If you use Mantis, please make sure you cite the respective paper https://doi.or
 - [HMMER](#10-references-and-acknowledgements), tested with v3.2.1
 - **GCC**, for compilation of cython code (most systems should have it by default)
 
-**Mantis can only run on Linux-based systems**  
 
+**Mantis can only run on Linux or MacOS systems. If you want to run Mantis on MacOS make sure you use python 3.7**
+
+The multiprocessing package above Python 3.7 has some issues outside of Linux environments.
 
 ### Quick configuration
 1. `git clone git@github.com:PedroMTQ/mantis.git`  
@@ -67,6 +69,8 @@ You may also redifine the **custom_refs** folder path by adding your preferred p
 
         custom_refs_folder=path/to/custom_refs/
 
+
+To integrate metadata, each custom reference folder should contain a `metadata.tsv` file -  see [Custom References](https://github.com/PedroMTQ/mantis/wiki/Configuration#custom-references) for more details.
 
 ### Functions
 

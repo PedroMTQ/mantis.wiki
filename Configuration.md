@@ -13,10 +13,12 @@ This tool requires a **Conda** environment with the following packages:
 
 
 A conda environment is available - `mantis_env.yml`.  
+####If you want to run Mantis on MacOS make sure you use python 3.7
+The multiprocessing package above Python 3.7 has some issues outside of Linux environments.
 
 ## How much space do we need?
 
-Space requirements depend on the eggNOG database used. A diamond database (similar to eggNOG-mapper diamond database) has been recently added which reduces space requirements by a lot. This database is also lineage specific.
+Space requirements depend on the eggNOG database used. A diamond database (similar to the eggNOG-mapper diamond database) has been recently added which reduces space requirements by a lot (from 1.5T to 130G). This database is also lineage specific.
 If you would like to use the legacy eggNOG HMM database just set the config line `nog_ref` to `hmm` instead of `dmnd` in the MANTIS.config file:
 ```nog_ref=hmm # dmnd or hmm```
 
@@ -126,17 +128,18 @@ When using a list of sequences as a reference please use Diamond to generate a `
 
 
 Most metadata is formatted differently, therefore, for custom references this tool requires the metadata to be formatted in a specific manner, otherwise only the hmm/sequence name will be extracted as "metadata".
-To see an example please go to `References/custom_refs/` where you will find two files `custom.hmm` and `custom.tsv`.  
-In the `custom.tsv` you can see how the metadata should be formatted.
+To see an example please go to `References/custom_refs/` where you will find two files `custom.hmm` and `metadata.tsv`.  
+In the `metadata.tsv` you can see how the metadata should be formatted.
 In the first column there should be the HMM/sequence name, in the columns that come after any kind of metadata can be added. To specify the type of metadata simply add the type before the actual annotation, .e.g., `enzyme_ec:1.1.1.1`. 
-For the custom metadata to be recognized please place the custom metadata in the same folder as the custom reference file and use the same name but with a `.tsv` extension, for example: `path/to/custom_ref/custom123.hmm` and `path/to/custom_ref/custom123.tsv`.  
+For the custom metadata to be recognized please place the custom metadata in the same folder as the custom reference file and name it `metadata.tsv`, for example: `path/to/custom_ref/custom123.hmm` and `path/to/custom_ref/metadata.tsv`.  
 The metadata tsv files should have the following format:
 
-|   |  |  |  |
-| :-------------: | :-------------: | :-------------: | :-------------: |
-| HMM_1  | enzyme_ec:2.1.15.64  |  | description:this is a description  |
-| HMM_1  | enzyme_ec:3.2.9.13  | kegg_ko:KO0002  | description:this is a description  |
+|          |  |  |  |
+|:--------:| :-------------: | :-------------: | :-------------: |
+| REF_ID_1 | enzyme_ec:2.1.15.64  |  | description:this is a description  |
+| REF_ID_2 | enzyme_ec:3.2.9.13  | kegg_ko:KO0002  | description:this is a description  |
 
+**Make sure all the reference IDs (e.g., REF_ID_1) are unique!!!**
 
 Currently Mantis uses all these ID types:
 - kegg_map_lineage
@@ -160,7 +163,10 @@ To configure the weight of a reference simply change the MANTIS.config file:
 - example: **nog**_ref_folder should be `nog_weight=X` where X is the weight of the HMM (0-1)  
 - example: custom_ref=path/to/**customHMM**.hmm should be `customref_weight=X` where X is the weight of the HMM (0-1)
 
-In essence make sure the  names of the weights correspond to the path of the references.  
+To reiterate, to set the weight of a custom reference, simply add a line with the hmm file name followed by `_weight` , for example, if the file path is `path/to/hmm/custom1.hmm`, then you take the name of the file `custom1` without the extension and set the weight like so: `custom1_weight=0.5`
+
+
+In essence make sure the  names of the weights correspond to the name of the references.  
 Default weight is **0.7**.
 
 
