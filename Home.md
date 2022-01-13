@@ -14,10 +14,12 @@ If you have only loose reads, you need to assemble them first; when you have ass
 
 **Mantis is compatible with genomes and metagenomes.**
 
-- [Requirements](#requirements)
-- [Quick configuration](#quick-configuration)
+**Mantis is compatible with genomes and metagenomes.**
+
+- [Installation](#installation)
 - [Functions](#functions)
 - [Further details](#further-details)
+
 
 # Citation
 If you use Mantis, please make sure you cite the respective paper https://doi.org/10.1093/gigascience/giab042
@@ -27,34 +29,21 @@ If you use Mantis, please make sure you cite the respective paper https://doi.or
 
 ![overview_small](./Images/overview2_small.png)
 
-# Straight to the point
-### Requirements
 
-- **Python**, tested with v3.7.3 but anything above v3 should be fine
-- **requests**, tested with v2.22.0
-- **numpy**, tested with v1.18.1
-- **nltk**, tested with v3.4.4
-- **sqlite**, tested with v3.30.1
-- **psutil**, tested with 5.6.7
-- [HMMER](#10-references-and-acknowledgements), tested with v3.2.1
-- **GCC**, for compilation of cython code (most systems should have it by default)
 
+# Installation
+1. `conda install -c bioconda mantis_pfa`
+2. `mantis setup`
+
+Mantis is now ready to run with: `mantis run -i target_faa`
 
 **Mantis can only run on Linux or MacOS systems. If you want to run Mantis on MacOS make sure you use python 3.7**
 
-The multiprocessing package above Python 3.7 has some issues outside of Linux environments.
 
-### Quick configuration
-1. `git clone git@github.com:PedroMTQ/mantis.git`  
-2. Go to cloned mantis folder and run `conda env create -f mantis_env.yml`
-3. Run `conda activate mantis_env`
-4. Go up one folder and run `python mantis setup_databases`
-5. Run `python mantis run_mantis -t target_faa`
+# Customization
 
 
-**Custom references**  
-
-Custom references can be added in **MANTIS.config** by adding their absolute path or folder path, for example:
+Custom references can be added in **config/MANTIS.cfg** by adding their absolute path or folder path, for example:
 
         custom_ref=/path/to/ref_folder/file.hmm
         custom_ref=/path/to/ref_folder/file.dmnd
@@ -65,7 +54,7 @@ Alternatively you may add them to the **custom_refs** folder, for example:
         Mantis/References/Custom_references/custom1/custom1.hmm
         Mantis/References/Custom_references/custom2/custom2.dmnd
  
-You may also redifine the **custom_refs** folder path by adding your preferred path to `custom_refs_folder` in the **MANTIS.config** file, for example:
+You may also redifine the **custom_refs** folder path by adding your preferred path to `custom_refs_folder` in the **config/MANTIS.cfg** file, for example:
 
         custom_refs_folder=path/to/custom_refs/
 
@@ -76,38 +65,38 @@ To integrate metadata, each custom reference folder should contain a `metadata.t
 
 **1. Help**  
 ````
-python  mantis/  -h
+mantis  -h
 ````
 **2. Setup databases**  
 ````
-python  mantis/  setup_databases
+mantis  setup
 ````
 
 **3. Check installation**  
 ````
-python  mantis/  check_installation
+mantis  check
 ````
 
-**3. Check SQL metadata file**  
+**4. Check SQL metadata file**  
 ````
-python  mantis/  check_sql
+mantis  check_sql
 ````
 
 **5. Annotate one sample**  
 ````
-python mantis/ run_mantis -t target.faa -o output_folder-od organism_details -et evalue_threshold -ov overlap_value -mc custom_MANTIS.config    
+mantis run -i target.faa -o output_folder-od organism_details -et evalue_threshold -ov overlap_value -mc custom_MANTIS.cfg    
 ````
-*example*: `python mantis run_mantis -t mantis/tests/test_sample.faa -od "Escherichia coli"`
+*example*: `mantis run -i mantis/tests/test_sample.faa -od "Escherichia coli"`
 
 **6. Annotate multiple samples**  
 ````
-python mantis/ run_mantis -t target.tsv -o output_folder -et evalue_threshold -ov overlap_value -mc custom_MANTIS.config
+mantis run -i target.tsv -o output_folder -et evalue_threshold -ov overlap_value -mc custom_MANTIS.cfg
 ````
-*example*: `python mantis run_mantis -t mantis/tests/test_file.tsv`
+*example*: `mantis run -i mantis/tests/test_file.tsv`
 
 ### Output files  
 
-There are 3 main output files:
+There are 3 output files:
  - `output_annotation.tsv`, which has all hits and their coordinates and e-values;
  - `integrated_annotation.tsv` which has all hits, their coordinates and e-value, as well as the respective hit metadata;
 - `consensus_annotation.tsv` which has all hits and their respective metadata from the best reference sources consensus.  
@@ -118,28 +107,22 @@ GFF formatted output files can also be generated, as well as KEGG modules comple
 # Further details
 
 * [Configuration](https://github.com/PedroMTQ/mantis/wiki/Configuration)  
-  * [Requirements](https://github.com/PedroMTQ/mantis/wiki/Configuration#requirements)  
   * [Installation](https://github.com/PedroMTQ/mantis/wiki/Configuration#installation)  
-  * [Conda environment](https://github.com/PedroMTQ/mantis/wiki/Configuration#conda-environment)  
   * [Setting your own paths](https://github.com/PedroMTQ/mantis/wiki/Configuration#setting-your-own-paths)  
   * [Custom References](https://github.com/PedroMTQ/mantis/wiki/Configuration#custom-references)  
   * [Setting references weight](https://github.com/PedroMTQ/mantis/wiki/Configuration#setting-references-weight)  
 * [Functionalities](https://github.com/PedroMTQ/mantis/wiki/Functionalities)  
   * [Setup databases](https://github.com/PedroMTQ/mantis/wiki/Functionalities#setup-databases)  
   * [Check installation](https://github.com/PedroMTQ/mantis/wiki/Functionalities#check-installation)  
-  * [Merge HMM folder](https://github.com/PedroMTQ/mantis/wiki/Functionalities#merge-hmm-folder)  
   * [Annotating one sample](https://github.com/PedroMTQ/mantis/wiki/Functionalities#annotate-one-sample)  
   * [Annotating multiple samples](https://github.com/PedroMTQ/mantis/wiki/Functionalities#annotate-multiple-samples)  
   * [Annotating Metagenomes](https://github.com/PedroMTQ/mantis/wiki/Functionalities#annotating-metagenomes)   
 * [Output](https://github.com/PedroMTQ/mantis/wiki/Output)  
 * [Additional information](https://github.com/PedroMTQ/mantis/wiki/Additional-information)  
-  * [Reference data](https://github.com/PedroMTQ/mantis/wiki/Additional-information#reference-data)  
-  * [What is the default e-value?](https://github.com/PedroMTQ/mantis/wiki/Additional-information#what-is-the-e-value-threshold)  
-  * [Intra-reference hit processing](https://github.com/PedroMTQ/mantis/wiki/Additional-information#intra-reference-hit-processing)  
-  * [Inter-reference hit processing](https://github.com/PedroMTQ/mantis/wiki/Additional-information#inter-reference-hit-processing)  
-  * [A note on efficiency](https://github.com/PedroMTQ/mantis/wiki/Additional-information#notes-on-efficiency)  
-* [Project structure and architecture](https://github.com/PedroMTQ/mantis/wiki/Project-structure-and-architecture)  
+* [Reference data](https://github.com/PedroMTQ/mantis/wiki/Additional-information#reference-data)
+
 * [Copyright](https://github.com/PedroMTQ/mantis/wiki/Copyright)  
+
 
 
 # License and copyright
@@ -151,6 +134,8 @@ This project is available under the [MIT license](https://github.com/PedroMTQ/ma
 > Queirós, Pedro, Novikova, Polina, Wilmes, Paul and May, Patrick. "Unification of functional annotation descriptions using text mining" Biological Chemistry, vol. , no. , 2021. https://doi.org/10.1515/hsz-2021-0125
 > 
 > S. R. Eddy. HMMER: biosequence analysis using profile hidden Markov models. HMMER v.3.2.1 www.hmmer.org
+> 
+> Buchfink, B., Xie, C., & Huson, D. H. (2015). Fast and sensitive protein alignment using DIAMOND. Nature methods, 12(1), 59–60. https://doi.org/10.1038/nmeth.3176
 > 
 > eggNOG 5.0: a hierarchical, functionally and phylogenetically annotated orthology resource based on 5090 organisms and 2502 viruses. Jaime Huerta-Cepas, Damian Szklarczyk, Davide Heller, Ana Hernández-Plaza, Sofia K Forslund, Helen Cook, Daniel R Mende, Ivica Letunic, Thomas Rattei, Lars J Jensen, Christian von Mering, Peer Bork Nucleic Acids Res. 2019 Jan 8; 47(Database issue): D309–D314. https://doi.org/10.1093/nar/gky1085
 >

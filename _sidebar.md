@@ -11,7 +11,6 @@
 * [Functionalities][functions]
   * [Setup databases][setup_databases]
   * [Check installation][check_installation]
-  * [Merge HMM folder][merge_mm]
   * [Annotating one sample][annot_sample]
   * [Annotating multiple samples][annot_mult_samples]
   * [Annotating Metagenomes][annot_metagenomes]
@@ -37,7 +36,6 @@
 [functions]: https://github.com/PedroMTQ/mantis/wiki/Functionalities  
 [setup_databases]: https://github.com/PedroMTQ/mantis/wiki/Functionalities#setup-databases  
 [check_installation]: https://github.com/PedroMTQ/mantis/wiki/Functionalities#check-installation  
-[merge_mm]: https://github.com/PedroMTQ/mantis/wiki/Functionalities#merge-hmm-folder  
 [annot_sample]: https://github.com/PedroMTQ/mantis/wiki/Functionalities#annotate-one-sample  
 [annot_mult_samples]: https://github.com/PedroMTQ/mantis/wiki/Functionalities#annotate-multiple-samples  
 [annot_metagenomes]: https://github.com/PedroMTQ/mantis/wiki/Functionalities#annotating-metagenomes   
