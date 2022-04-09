@@ -101,14 +101,19 @@ In verbose mode (i.e. `--verbose_kegg_matrix / -vkm`) additional information is 
 
 ### Uploading results to KEGG mapper
 
-When you using either `-km` or `-vkm` Mantis will also output the kos per sample, which you can then upload to KEGG mapper for visualization purposes. The output file will be named `sample_kos.tsv` and will be formatted in the following manner:
+When you using either `-km` or `-vkm` Mantis will also output the kos per sample, which you can then upload to [KEGG mapper](https://www.genome.jp/kegg/mapper/) for visualization purposes. The output file will be named `sample_kos.tsv` and will be formatted in the following manner:
 
-| Sample  | KOs | 
-| :-------------: | :-------------:|
-| S1  | KOs | 
-| S2  | KOs | 
-| ...  | ...| 
-| SN  | KOs | 
+| Sample  | KO | 
+|:-------:|:---:|
+| S1_seq1 | KO1 | 
+| S1_seq1 | KO2 | 
+| S1_seq2 | KO3 | 
+|   ...   | ... | 
+|   SN    | KON | 
+
+A sample file can be found [here](sample_kegg_mapper.tsv).
+
+
 
 ## Helper parser functions
 
