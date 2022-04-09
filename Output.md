@@ -99,9 +99,9 @@ In verbose mode (i.e. `--verbose_kegg_matrix / -vkm`) additional information is 
 | ...  | ...| ... | ...| ... | ... | ... | 
 | M0N module_description | 0.6 | KO1,...KON | KO1,...KON |0.6 | KO1,...KON |  KO1,...KON | 
 
-### Uploading results to KEGG mapper
+### Uploading results to KEGG mapper reconstruct
 
-When you using either `-km` or `-vkm` Mantis will also output the kos per sample, which you can then upload to [KEGG mapper](https://www.genome.jp/kegg/mapper/) for visualization purposes. The output file will be named `sample_kos.tsv` and will be formatted in the following manner:
+When you using either `-km` or `-vkm` Mantis will also output the kos per sample, which you can then upload to [KEGG mapper reconstruct](https://www.genome.jp/kegg/mapper/reconstruct.html) for visualization purposes. The output file will be named `sample_kos.tsv` and will be formatted in the following manner:
 
 | Sample  | KO | 
 |:-------:|:---:|
